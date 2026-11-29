@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""verify.py — checks for news-image-20261129 v3.
+"""verify.py — checks for news-image-20261129 v4.
 Prints PASS/FAIL per check; exit 0 only when all pass.
-Checks: story count 45, regions 10, size 1024x1024, masthead margins >=20,
+Checks: story count 48, regions 12, size 1024x1024, masthead margins >=20,
 title->subtitle gap >=6px, no over-2-line text in cards, all 13 black stat
 bands present and inside their pictorials, map red pins present, DATE CHECK
 present, legend above DATE CHECK.
@@ -40,18 +40,18 @@ def main():
     # 1. size
     check("size 1024x1024", img.size == (1024, 1024), str(img.size))
 
-    # 2. story count = 45 (13 pictured + 32 briefs)
+    # 2. story count = 48 (13 pictured + 35 briefs)
     total = len(M.PICTURED) + len(M.BRIEFS)
-    check("story count 45", total == 45 and len(M.PICTURED) == 13
-          and len(M.BRIEFS) == 32,
+    check("story count 48", total == 48 and len(M.PICTURED) == 13
+          and len(M.BRIEFS) == 35,
           "pictured=%d briefs=%d total=%d" % (len(M.PICTURED),
                                               len(M.BRIEFS), total))
 
-    # 3. regions = 10, counts sum to 45
+    # 3. regions = 12, counts sum to 48
     regs = set([s["region"] for s in M.PICTURED] +
                [b["region"] for b in M.BRIEFS])
     ssum = sum(M.REGION_COUNTS.values())
-    check("regions 10", len(regs) == 10 and ssum == 45,
+    check("regions 12", len(regs) == 12 and ssum == 48,
           "regions=%d sum=%d" % (len(regs), ssum))
 
     # 4. masthead margins (left >=20, right >=20) — scan row y=14 in navy bar
@@ -115,6 +115,38 @@ def main():
     check("no over-2-line card text", not bad,
           "; ".join(bad) if bad else "all cards fit")
 
+    # 6b. big-card text block fits in the card: kicker 12 + headline*20 +
+    # summary*13 + why*12 + source 9 must be <= 84px (text starts at y=286,
+    # the medium row starts at y=370). A 2-line headline + 3-line summary
+    # passes check 6 but overflows: the 3rd summary line, the why line and
+    # the source get drawn UNDER the medium-row pictorials (v4 Hormuz
+    # defect: 112px, why + source invisible).
+    fit_bad = []
+    for st in M.PICTURED[:3]:
+        twd = (M.CW - 20) / 3.0 - 4
+        hl = len(M.wrap(st["headline"], M.F.serif(17), twd))
+        sl = len(M.wrap(st["summary"], M.F.sans(11), twd))
+        wl = len(M.wrap("WHY IT MATTERS: " + st["why"], M.F.sans_b(10),
+                        twd))
+        total = 12 + hl * 20 + sl * 13 + wl * 12 + 9
+        if total > 84:
+            fit_bad.append("%d total=%dpx (hl=%d sl=%d wl=%d)"
+                           % (st["num"], total, hl, sl, wl))
+    check("big-card text fits in card (<=84px)", not fit_bad,
+          "; ".join(fit_bad) if fit_bad else "all 3 big cards <=84px")
+
+    # 6c. stat-strip captions fit on one line: the render draws only
+    # cap_lines[0], so a caption wider than the cell silently loses its
+    # tail (v4: "turnout, Spain — highest since 1982" lost "1982";
+    # "drones Russia says it downed Sun" lost "Sun" — both present since
+    # v3, missed by the earlier audits).
+    cap_bad = []
+    for val, cap in M.STAT_STRIP:
+        if len(M.wrap(cap, M.F.sans(10), M.CW / 6 - 12)) > 1:
+            cap_bad.append("%s: %r" % (val, cap))
+    check("stat-strip captions fit one line", not cap_bad,
+          "; ".join(cap_bad) if cap_bad else "all 6 captions 1 line")
+
     # 7. all 13 black stat bands present and inside their pictorials
     def is_band(p):
         return p[0] < 40 and p[1] < 40 and p[2] < 40
@@ -161,14 +193,21 @@ def main():
           "red pixels in map=%d" % pin_px)
 
     # 8b. map key labels: pin 1 must be Madrid (Spain), never Asadabad
-    # (the previous day's Kunar label). Checks the PIN_KEY data, the
-    # rendered key-line string, and that the wrong label is gone entirely.
+    # (the previous day's Kunar label); pin 2 must be Hormuz (the new lead
+    # card) and pin 13 Kyiv (moved from big to medium in v4). Checks the
+    # PIN_KEY data, the rendered key-line strings, and that the wrong
+    # label is gone entirely.
     src = open(os.path.join(HERE, "main.py")).read()
     pin1 = dict(M.PIN_KEY).get(1)
+    pin2 = dict(M.PIN_KEY).get(2)
+    pin13 = dict(M.PIN_KEY).get(13)
     check("map key pin 1 = Madrid, no Asadabad", pin1 == "Madrid"
           and "1 Madrid" in src and "Asadabad" not in src,
           "PIN_KEY[1]=%s, '1 Madrid' in src=%s, 'Asadabad' in src=%s"
           % (pin1, "1 Madrid" in src, "Asadabad" in src))
+    check("map key pin 2 = Hormuz, pin 13 = Kyiv", pin2 == "Hormuz"
+          and pin13 == "Kyiv" and "2 Hormuz" in src and "13 Kyiv" in src,
+          "PIN_KEY[2]=%s PIN_KEY[13]=%s" % (pin2, pin13))
 
     # 9. DATE CHECK present (red border at y=888, label text below)
     border_px = 0
@@ -207,13 +246,15 @@ def main():
     check("timeline fits in bar", tx - 14 < 1000,
           "last entry right edge x=%d (bar ends 1000)" % (tx - 14))
 
-    # 11. briefs fit: simulate the brief layout; last line must end < 886
+    # 11. briefs fit: simulate the brief layout (columns 12/12/11);
+    # last line must end < 886
     col_w = (M.CW - 306 - 10) / 3.0
     bf = M.F.sans(9)
     worst_end = 0
+    col_bounds = [(0, 12), (12, 24), (24, 35)]
     for col in range(3):
         by = 674 + 22
-        for b in M.BRIEFS[col * 11:(col + 1) * 11]:
+        for b in M.BRIEFS[col_bounds[col][0]:col_bounds[col][1]]:
             head = "%d. %s — " % (b["num"], b["place"])
             lines = M.wrap(head + b["text"], bf, col_w - 6)[:2]
             by += 11 * len(lines)
