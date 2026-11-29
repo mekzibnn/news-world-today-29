@@ -56,8 +56,7 @@ REGION_COUNTS = {"Europe": 21, "N. America": 9, "Oceania": 3,
                  "World": 2, "SE Asia": 1, "S. Asia": 1, "Africa": 1}
 
 BADGE_FILL = {"DONE": (34, 120, 60), "SAID": (176, 132, 20),
-              "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28),
-              "TODAY": (96, 125, 139)}
+              "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28)}
 
 # ---------------------------------------------------------------- fonts
 _SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
@@ -178,7 +177,7 @@ PICTURED = [
          summary="38.7m choose 350 seats; PP ~31%, PSOE ~29%, Vox ~18%. "
                  "PP+Vox projected ~190 seats.",
          why="First far-right role since Franco.",
-         badge="TODAY", source="El Pais · Reuters", band="38.7M VOTERS",
+         badge="REPORTED", source="El Pais · Reuters", band="38.7M VOTERS",
          pic="spain"),
     dict(num=2, region="East Asia", place="BEIJING",
          headline="China: 'reunification cannot be stopped'",
@@ -204,27 +203,27 @@ PICTURED = [
          headline="Ecuador votes in local elections",
          summary="13.8m voters pick 5,731 officials; Noboa's big test.",
          why="The vote was brought forward from Feb 2027 after El Nino.",
-         badge="TODAY", source="AP · Reuters", band="13.8M VOTERS",
+         badge="REPORTED", source="AP · Reuters", band="13.8M VOTERS",
          pic="ecuador"),
     dict(num=6, region="Europe", place="BERN",
          headline="Switzerland votes on 4 referendums",
          summary="VAT rise, fireworks ban, couples' tax, arms exports. "
                  "Polls shut 12:00 CET.",
          why="The VAT rise would fund the 13th AHV pension.",
-         badge="TODAY", source="SRF · admin.ch", band="4 REFERENDUMS",
+         badge="REPORTED", source="SRF · admin.ch", band="4 REFERENDUMS",
          pic="swiss"),
     dict(num=7, region="Europe", place="BOLOGNA",
          headline="Davis Cup final: Italy v Spain",
          summary="Bologna, 15:00 CET. Italy chase a 4th straight title.",
          why="Spain captain Ferrer leads his last tie for Spain.",
-         badge="TODAY", source="AP · BBC Sport", band="ITALY v SPAIN",
+         badge="REPORTED", source="AP · BBC Sport", band="ITALY v SPAIN",
          pic="daviscup"),
     dict(num=8, region="Middle East", place="LUSAIL",
          headline="Qatar GP: Russell on pole",
          summary="Race 16:00 UTC, 57 laps. Russell 1:21.695, Antonelli 2nd, "
                  "Norris 3rd.",
          why="Antonelli is the newly crowned world champion.",
-         badge="TODAY", source="F1 · Reuters", band="1:21.695",
+         badge="REPORTED", source="F1 · Reuters", band="1:21.695",
          pic="qatar"),
     dict(num=9, region="Oceania", place="CHRISTCHURCH",
          headline="Jurel's 88 rescues India; NZ lead 146",
@@ -237,13 +236,13 @@ PICTURED = [
          summary="15:47 UTC, Falcon 9. 25th Cygnus flight, ~11,000 lb of "
                  "science and supplies.",
          why="Cargo includes a plant system for Moon and Mars missions.",
-         badge="TODAY", source="NASA · Spaceflight Now", band="25TH FLIGHT",
+         badge="REPORTED", source="NASA · Spaceflight Now", band="25TH FLIGHT",
          pic="cygnus"),
     dict(num=11, region="Europe", place="LONDON",
          headline="Sunday's biggest: Arsenal v Man City",
          summary="Derby 12:00 UTC; Arsenal-Man City 16:30 at the Emirates.",
          why="City can close the gap; Arsenal can stretch their lead.",
-         badge="TODAY", source="Premier League", band="ARSENAL v CITY",
+         badge="REPORTED", source="Premier League", band="ARSENAL v CITY",
          pic="football"),
     dict(num=12, region="SE Asia", place="MOE BYE",
          headline="Myanmar strikes: 59 killed in 3 days",
@@ -874,7 +873,7 @@ PIN_POS = {1: (44, 13), 2: (88, 18), 3: (58, 7), 4: (89, 42), 5: (27, 32),
            10: (20, 16), 11: (42, 5), 12: (76, 22), 13: (23, 12)}
 
 PIN_KEY = [
-    (1, "Asadabad"), (2, "Taipei"), (3, "Kyiv"), (4, "Melbourne"),
+    (1, "Madrid"), (2, "Taipei"), (3, "Kyiv"), (4, "Melbourne"),
     (5, "Quito"), (6, "Bern"), (7, "Bologna"), (8, "Lusail"),
     (9, "Christchurch"), (10, "Cape Canaveral"), (11, "London"),
     (12, "Moe Bye"), (13, "New York"),
@@ -1017,7 +1016,7 @@ def render():
     # map key (3 lines, 8px)
     kf = F.sans(8)
     key_lines = [
-        "1 Asadabad  2 Taipei  3 Kyiv  4 Melbourne  5 Quito",
+        "1 Madrid  2 Taipei  3 Kyiv  4 Melbourne  5 Quito",
         "6 Bern  7 Bologna  8 Lusail  9 Christchurch",
         "10 Cape Canaveral  11 London  12 Moe Bye  13 New York",
     ]

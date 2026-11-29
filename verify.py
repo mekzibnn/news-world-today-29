@@ -160,6 +160,16 @@ def main():
     check("map red pins present", pin_px > 1000,
           "red pixels in map=%d" % pin_px)
 
+    # 8b. map key labels: pin 1 must be Madrid (Spain), never Asadabad
+    # (the previous day's Kunar label). Checks the PIN_KEY data, the
+    # rendered key-line string, and that the wrong label is gone entirely.
+    src = open(os.path.join(HERE, "main.py")).read()
+    pin1 = dict(M.PIN_KEY).get(1)
+    check("map key pin 1 = Madrid, no Asadabad", pin1 == "Madrid"
+          and "1 Madrid" in src and "Asadabad" not in src,
+          "PIN_KEY[1]=%s, '1 Madrid' in src=%s, 'Asadabad' in src=%s"
+          % (pin1, "1 Madrid" in src, "Asadabad" in src))
+
     # 9. DATE CHECK present (red border at y=888, label text below)
     border_px = 0
     for x in range(M.MX, M.MX + M.CW):
