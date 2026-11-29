@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""verify.py — checks for news-image-20261129 v1.
+"""verify.py — checks for news-image-20261129 v3.
 Prints PASS/FAIL per check; exit 0 only when all pass.
-Checks: story count 46, regions 10, size 1024x1024, masthead margins >=20,
+Checks: story count 45, regions 10, size 1024x1024, masthead margins >=20,
 title->subtitle gap >=6px, no over-2-line text in cards, all 13 black stat
 bands present and inside their pictorials, map red pins present, DATE CHECK
 present, legend above DATE CHECK.
@@ -40,18 +40,18 @@ def main():
     # 1. size
     check("size 1024x1024", img.size == (1024, 1024), str(img.size))
 
-    # 2. story count = 46 (13 pictured + 33 briefs)
+    # 2. story count = 45 (13 pictured + 32 briefs)
     total = len(M.PICTURED) + len(M.BRIEFS)
-    check("story count 46", total == 46 and len(M.PICTURED) == 13
-          and len(M.BRIEFS) == 33,
+    check("story count 45", total == 45 and len(M.PICTURED) == 13
+          and len(M.BRIEFS) == 32,
           "pictured=%d briefs=%d total=%d" % (len(M.PICTURED),
                                               len(M.BRIEFS), total))
 
-    # 3. regions = 10, counts sum to 46
+    # 3. regions = 10, counts sum to 45
     regs = set([s["region"] for s in M.PICTURED] +
                [b["region"] for b in M.BRIEFS])
     ssum = sum(M.REGION_COUNTS.values())
-    check("regions 10", len(regs) == 10 and ssum == 46,
+    check("regions 10", len(regs) == 10 and ssum == 45,
           "regions=%d sum=%d" % (len(regs), ssum))
 
     # 4. masthead margins (left >=20, right >=20) — scan row y=14 in navy bar

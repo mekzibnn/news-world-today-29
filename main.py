@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""news-image-20261129 v1 — Sum up Sunday 29 November 2026 in one image.
-Blind rewrite from the research file + spec. Cream broadsheet, 1024x1024.
-46 stories (13 pictured + 33 briefs), 10 regions, world map, UTC timeline,
+"""news-image-20261129 v3 — Sum up Sunday 29 November 2026 in one image.
+Targeted fix on v2: Sunday results now in (Spain PP win, Swiss 2-2,
+Antonelli wins Qatar GP, NZ lead 243, Cygnus launched, City beat Arsenal
+2-1); 12 football briefs replaced by 12 hard-news briefs (HB1-HB12,
+HB8 Kamchatka dropped — Sat origin — total 45). Cream broadsheet, 1024x1024.
+45 stories (13 pictured + 32 briefs), 10 regions, world map, UTC timeline,
 DATE CHECK. All stories happened or were first reported on Sunday 29 Nov 2026.
 """
 import os
@@ -51,9 +54,9 @@ REGION_COLORS = {
 REGION_ORDER = ["Europe", "N. America", "Oceania", "S. America",
                 "Middle East", "East Asia", "World", "SE Asia",
                 "S. Asia", "Africa"]
-REGION_COUNTS = {"Europe": 21, "N. America": 9, "Oceania": 3,
-                 "S. America": 3, "Middle East": 3, "East Asia": 2,
-                 "World": 2, "SE Asia": 1, "S. Asia": 1, "Africa": 1}
+REGION_COUNTS = {"Europe": 13, "N. America": 10, "Oceania": 4,
+                 "S. America": 3, "Middle East": 6, "East Asia": 2,
+                 "World": 3, "SE Asia": 2, "S. Asia": 1, "Africa": 1}
 
 BADGE_FILL = {"DONE": (34, 120, 60), "SAID": (176, 132, 20),
               "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28)}
@@ -173,11 +176,11 @@ def band(d, x, y, w, text, font):
 # badge, source, band (black stat band text), pictorial key.
 PICTURED = [
     dict(num=1, region="Europe", place="MADRID",
-         headline="Spain votes in snap election",
-         summary="38.7m choose 350 seats; PP ~31%, PSOE ~29%, Vox ~18%. "
-                 "PP+Vox projected ~190 seats.",
-         why="First far-right role since Franco.",
-         badge="REPORTED", source="El Pais · Reuters", band="38.7M VOTERS",
+         headline="PP wins Spain vote; Vox kingmaker",
+         summary="PP 128-133, PSOE 110-116, Vox 63-64 (~97.6% counted). "
+                 "PP+Vox 191-197, above the 176 majority. Turnout 69.92%.",
+         why="Feijóo not yet PM — no coalition yet.",
+         badge="REPORTED", source="El Pais · Reuters", band="PP+VOX 191–197",
          pic="spain"),
     dict(num=2, region="East Asia", place="BEIJING",
          headline="China: 'reunification cannot be stopped'",
@@ -201,48 +204,50 @@ PICTURED = [
          band="64 OF 88", pic="victoria"),
     dict(num=5, region="S. America", place="QUITO",
          headline="Ecuador votes in local elections",
-         summary="13.8m voters pick 5,731 officials; Noboa's big test.",
-         why="The vote was brought forward from Feb 2027 after El Nino.",
+         summary="13.8m pick 5,731 officials; Noboa's test. Results Mon.",
+         why="Burbano (ADN) led Muñoz ~3 pts in Quito polls.",
          badge="REPORTED", source="AP · Reuters", band="13.8M VOTERS",
          pic="ecuador"),
     dict(num=6, region="Europe", place="BERN",
-         headline="Switzerland votes on 4 referendums",
-         summary="VAT rise, fireworks ban, couples' tax, arms exports. "
-                 "Polls shut 12:00 CET.",
-         why="The VAT rise would fund the 13th AHV pension.",
-         badge="REPORTED", source="SRF · admin.ch", band="4 REFERENDUMS",
+         headline="Swiss split: 2 pass, 2 fail",
+         summary="Fireworks 59.8% yes, arms 54.3% yes. VAT 55.2% no, "
+                 "couples 58.9% no.",
+         why="Turnout ~48%.",
+         badge="REPORTED", source="SRF · admin.ch", band="2 PASS, 2 FAIL",
          pic="swiss"),
     dict(num=7, region="Europe", place="BOLOGNA",
-         headline="Davis Cup final: Italy v Spain",
-         summary="Bologna, 15:00 CET. Italy chase a 4th straight title.",
-         why="Spain captain Ferrer leads his last tie for Spain.",
-         badge="REPORTED", source="AP · BBC Sport", band="ITALY v SPAIN",
+         headline="Davis Cup final: Italy 1–0 up",
+         summary="Musetti beats Jodar 6-7(4), 6-2, 6-1. Alcaraz v Cobolli live.",
+         why="Spain must win both remaining matches.",
+         badge="REPORTED", source="AP · BBC Sport", band="ITALY 1–0",
          pic="daviscup"),
     dict(num=8, region="Middle East", place="LUSAIL",
-         headline="Qatar GP: Russell on pole",
-         summary="Race 16:00 UTC, 57 laps. Russell 1:21.695, Antonelli 2nd, "
-                 "Norris 3rd.",
+         headline="Antonelli wins Qatar GP",
+         summary="Antonelli wins; Russell +31.476, Piastri +33.017. "
+                 "Verstappen 4th, Norris 5th.",
          why="Antonelli is the newly crowned world champion.",
-         badge="REPORTED", source="F1 · Reuters", band="1:21.695",
+         badge="REPORTED", source="F1 · Reuters", band="ANTONELLI WINS",
          pic="qatar"),
     dict(num=9, region="Oceania", place="CHRISTCHURCH",
-         headline="Jurel's 88 rescues India; NZ lead 146",
-         summary="India 246 (Jurel 88); NZ 356. At tea NZ 36/1, lead 146.",
-         why="India began the day 116/6, 41 short of avoiding the follow-on.",
-         badge="REPORTED", source="AFP · Reuters", band="JUREL 88",
+         headline="NZ lead India by 243 at stumps",
+         summary="NZ 356 & 133/3 (Conway 51, Ravindra 46*); India 246 "
+                 "(Jurel 88).",
+         why="Jurel's 88 saved India from the follow-on.",
+         badge="REPORTED", source="AFP · Reuters", band="NZ LEAD 243",
          pic="cricket"),
     dict(num=10, region="N. America", place="CAPE CANAVERAL",
-         headline="Cygnus cargo ship launches to ISS",
-         summary="15:47 UTC, Falcon 9. 25th Cygnus flight, ~11,000 lb of "
-                 "science and supplies.",
+         headline="Cygnus cargo ship launched to ISS",
+         summary="15:47 UTC, Falcon 9 B1096. 25th Cygnus, ~5,000 kg; "
+                 "S.S. Jim Lovell.",
          why="Cargo includes a plant system for Moon and Mars missions.",
          badge="REPORTED", source="NASA · Spaceflight Now", band="25TH FLIGHT",
          pic="cygnus"),
     dict(num=11, region="Europe", place="LONDON",
-         headline="Sunday's biggest: Arsenal v Man City",
-         summary="Derby 12:00 UTC; Arsenal-Man City 16:30 at the Emirates.",
-         why="City can close the gap; Arsenal can stretch their lead.",
-         badge="REPORTED", source="Premier League", band="ARSENAL v CITY",
+         headline="Man City beat Arsenal 2–1",
+         summary="Haaland 34', Havertz 40', Fernández 48'. Merseyside "
+                 "derby drawn.",
+         why="City close the gap at the top.",
+         badge="REPORTED", source="Premier League", band="CITY 2–1",
          pic="football"),
     dict(num=12, region="SE Asia", place="MOE BYE",
          headline="Myanmar strikes: 59 killed in 3 days",
@@ -258,84 +263,84 @@ PICTURED = [
          pic="spending"),
 ]
 
-# 33 briefs (numbers 14-46). Fields: num, region, place, text, source.
+# 32 briefs (numbers 14-45). Fields: num, region, place, text, source.
 # Kept short so each fits one line in its column (9px, source inline).
+# v3: B1-B12 football fixtures replaced by HB1-HB7 + HB9-HB12 (hard news);
+# HB8 Kamchatka DROPPED (quake origin Sat 28 Nov 13:15 UTC, not Sunday).
 BRIEFS = [
-    dict(num=14, region="Europe", place="Dortmund",
-         text="v Leverkusen 18:30 UTC", source="Bundesliga"),
-    dict(num=15, region="Europe", place="Como",
-         text="v Juventus 19:45 UTC", source="Serie A"),
-    dict(num=16, region="Europe", place="Deportivo",
-         text="v Barcelona 15:15 UTC", source="La Liga"),
-    dict(num=17, region="Europe", place="Sassuolo",
-         text="v Napoli 14:00 UTC", source="Serie A"),
-    dict(num=18, region="Europe", place="Roma",
-         text="v Monza 17:00 UTC", source="Serie A"),
-    dict(num=19, region="Europe", place="Udinese",
-         text="v Fiorentina 11:30 UTC", source="Serie A"),
-    dict(num=20, region="Europe", place="Valencia",
-         text="v Osasuna 13:00 UTC", source="La Liga"),
-    dict(num=21, region="Europe", place="La Liga",
-         text="Espanyol-Getafe, Celta-Villarreal", source=""),
-    dict(num=22, region="Europe", place="Bundesliga",
-         text="Freiburg-Leipzig, Hoffenheim-Aug", source=""),
-    dict(num=23, region="Europe", place="Ligue 1",
-         text="Auxerre-Marseille, Toulouse-Rennes", source=""),
-    dict(num=24, region="Europe", place="Lyon",
-         text="v Monaco 19:45 UTC", source="Ligue 1"),
-    dict(num=25, region="Europe", place="Feyenoord",
-         text="v Ajax 13:30 UTC", source="Eredivisie"),
-    dict(num=26, region="N. America", place="Miami",
+    dict(num=14, region="Middle East", place="Tel Aviv",
+         text="Eisenkot rejects power-share", source="Reuters"),
+    dict(num=15, region="SE Asia", place="Manila",
+         text="~30 OFWs into Russian army", source="Malaya"),
+    dict(num=16, region="Oceania", place="Sydney",
+         text="Bondi hero gets Cross of Valour", source="ABC"),
+    dict(num=17, region="Middle East", place="Vienna",
+         text="OPEC+ fails; Hormuz lingers", source="Reuters"),
+    dict(num=18, region="Europe", place="Crete",
+         text="~1,700 saved; 190 Sun; 2 dead", source="Reuters"),
+    dict(num=19, region="Europe", place="London",
+         text="Powell unveils curriculum overhaul", source="PA"),
+    dict(num=20, region="N. America", place="New York",
+         text="BofA: AI credit echoes LTCM", source="BofA"),
+    dict(num=21, region="Middle East", place="Riyadh",
+         text="Pakistan troops to Saudi", source="AP"),
+    dict(num=22, region="Europe", place="Kyiv",
+         text="Russia: 1,017 drones downed Sun", source="AP"),
+    dict(num=23, region="Europe", place="Warsaw",
+         text="Freeze warning: -17C south", source="byteseu"),
+    dict(num=24, region="N. America", place="Los Angeles",
+         text="LA: 90+ aftershocks", source="CNN"),
+    dict(num=25, region="N. America", place="Miami",
          text="Heat at Cavaliers 20:30 UTC", source="NBA"),
-    dict(num=27, region="N. America", place="NBA",
+    dict(num=26, region="N. America", place="NBA",
          text="Lakers-Grizzlies, Celtics-Spurs", source=""),
-    dict(num=28, region="N. America", place="NBA",
+    dict(num=27, region="N. America", place="NBA",
          text="Orlando-Detroit, Atlanta-New York", source=""),
-    dict(num=29, region="World", place="FIBA",
+    dict(num=28, region="World", place="FIBA",
          text="Japan v Qatar 16:00, win = WC", source="FIBA"),
-    dict(num=30, region="S. America", place="Buenos Aires",
+    dict(num=29, region="S. America", place="Buenos Aires",
          text="River 1-0 Instituto", source="Clausura"),
-    dict(num=31, region="S. Asia", place="Delhi",
+    dict(num=30, region="S. Asia", place="Delhi",
          text="Southern CMs meet on 550-850 plan", source="PTI"),
-    dict(num=32, region="Middle East", place="Nablus",
+    dict(num=31, region="Middle East", place="Nablus",
          text="Faraj, 57, killed in Madama raid", source="AFP"),
-    dict(num=33, region="Europe", place="Paris",
+    dict(num=32, region="Europe", place="Paris",
          text="Pro-Palestine demo 14:30", source="Le Monde"),
-    dict(num=34, region="N. America", place="Canaveral",
+    dict(num=33, region="N. America", place="Canaveral",
          text="SpaceX scrubbed, retarget Sun", source=""),
-    dict(num=35, region="Africa", place="Algiers",
+    dict(num=34, region="Africa", place="Algiers",
          text="Counting begins; 24.2m voters", source="APS"),
-    dict(num=36, region="Europe", place="London",
+    dict(num=35, region="Europe", place="London",
          text="Benefits offline 48+ hrs", source="DWP"),
-    dict(num=37, region="Europe", place="London",
+    dict(num=36, region="Europe", place="London",
          text="Netflix 'to pay GBP 180 fee'", source="S. Times"),
-    dict(num=38, region="Middle East", place="Riyadh",
+    dict(num=37, region="Middle East", place="Riyadh",
          text="3 Houthi missiles downed", source="Reuters"),
-    dict(num=39, region="Europe", place="Madrid",
-         text="Turnout 14:30, results ~21:00", source="El Pais"),
-    dict(num=40, region="S. America", place="Quito",
+    dict(num=38, region="Europe", place="Madrid",
+         text="Turnout final 69.92%", source="El Pais"),
+    dict(num=39, region="S. America", place="Quito",
          text="Munoz v Burbano, +3", source="El Comercio"),
-    dict(num=41, region="N. America", place="Hollywood",
+    dict(num=40, region="N. America", place="Hollywood",
          text="Reaping $83.5m 5-day", source="Variety"),
-    dict(num=42, region="N. America", place="Philly",
+    dict(num=41, region="N. America", place="Philly",
          text="8,500 still out into Sunday", source="PECO"),
-    dict(num=43, region="East Asia", place="Gyeongju",
+    dict(num=42, region="East Asia", place="Gyeongju",
          text="Wildfire out in 7 hrs", source="Yonhap"),
-    dict(num=44, region="Oceania", place="Brisbane",
+    dict(num=43, region="Oceania", place="Brisbane",
          text="4 teens killed in car crash", source="ABC"),
-    dict(num=45, region="World", place="Mexico City",
+    dict(num=44, region="World", place="Mexico City",
          text="1,530 Zapatistas arrive", source="AP"),
-    dict(num=46, region="World", place="Chess",
+    dict(num=45, region="World", place="Chess",
          text="Gukesh-Sindarov 2-2, Game 5", source="Chess.com"),
 ]
 
 STAT_STRIP = [
-    ("38.7M", "voters in Spain today"),
+    ("PP+VOX 191–197", "seats, Spain (~97.6% counted)"),
     ("59", "killed in Myanmar strikes (3 days)"),
     ("64", "Coalition seats, Victoria (of 88)"),
     ("$6.4BN", "Sunday online spending"),
-    ("13.8M", "voters in Ecuador today"),
-    ("1,530", "Zapatistas reach Mexico City"),
+    ("1,017", "drones Russia says it downed Sun"),
+    ("243", "NZ lead at stumps, day 3"),
 ]
 
 TIMELINE = [
@@ -353,17 +358,19 @@ DATE_CHECK = (
     "referendum; Victoria election; Black Friday $13.1bn; Myanmar wedding + "
     "Mrauk-U strikes; MSF Gaza (Fri); Tirana + France protests; LA quake "
     "M5.0; Macy's parade; Qatar GP qualifying; Davis Cup semifinals; "
-    "Crete/Gavdos rescues; Banco Master arrest; Ghana 2-1 Ecuador; Gukesh "
-    "Game 4; Honduras bus crash (Sat); United Fidelity Bank; Germany EUR "
-    "556bn budget; Mackenzie verdict; India delimitation bill; Karua 2027 "
-    "bid (Fri); Burnham EU reset (20-23 Nov); Magway school strike (Thu); "
-    "Bangkok refinery blast (Thu); Japan quake M5.7 (8 Nov); US Marines "
-    "Okinawa (Oct). Markets closed Sunday: no closing prices."
+    "Banco Master arrest; Ghana 2-1 Ecuador; Gukesh Game 4; Honduras bus "
+    "crash (Sat); United Fidelity Bank; Germany EUR 556bn budget; Mackenzie "
+    "verdict; India delimitation bill; Karua 2027 bid (Fri); Burnham EU "
+    "reset (20-23 Nov); Magway school strike (Thu); Bangkok refinery blast "
+    "(Thu); Japan quake M5.7 (8 Nov); US Marines Okinawa (Oct); Starlink "
+    "Iran (Sat); SAP hack (Thu); Anthropic S-1 (17-19 Nov); ICC Duterte "
+    "opens Mon 30 Nov; Kosovo protests (Sat); Kamchatka quake (Sat origin); "
+    "OpenAI v Apple (Fri). Markets closed Sunday: no closing prices."
 )
 
 SOURCES = ("Sources: Reuters · AP · AFP · BBC · El Pais · Yonhap · NASA · "
            "Adobe Analytics · F1 · SES · AAP · Sunday Times · DWP · Chess.com · "
-           "ABC. Pictures drawn in code.")
+           "ABC · gov.uk · ZeroHedge · CNN. Pictures drawn in code.")
 
 # ---------------------------------------------------------------- pictorials
 # Each takes (d, x, y, w, h) and draws a flat scene inside that box.
@@ -909,7 +916,7 @@ def render():
     d.rectangle([0, 0, W, 28], fill=NAVY)
     d.text((MX, 7), "THE WORLD IN ONE DAY", font=F.sans_b(14),
            fill=(255, 255, 255))
-    mast_r = "46 STORIES · 10 REGIONS · ALL FROM SUNDAY 29 NOVEMBER 2026"
+    mast_r = "45 STORIES · 10 REGIONS · ALL FROM SUNDAY 29 NOVEMBER 2026"
     d.text((W - MX - tw(F.sans_b(11), mast_r), 8), mast_r, font=F.sans_b(11),
            fill=(210, 215, 225))
 
@@ -917,7 +924,7 @@ def render():
     title = "Sunday 29 November 2026"
     tf = F.serif(50)
     d.text(((W - tw(tf, title)) / 2, 32), title, font=tf, fill=NAVY)
-    sub = ("Spain votes in a snap election · China says reunification "
+    sub = ("PP wins Spain vote; Vox kingmaker · China says reunification "
            "'cannot be stopped' · Kyiv hit overnight")
     sf = F.serif_i(15)
     sub_y = 90
@@ -1003,7 +1010,7 @@ def render():
     # headers
     hf = F.sans_b(12)
     d.text((map_x0, bot_y0), "WHERE IT HAPPENED", font=hf, fill=NAVY)
-    d.text((br_x0, bot_y0), "ALSO ON SUNDAY 29 NOVEMBER — 33 MORE STORIES",
+    d.text((br_x0, bot_y0), "ALSO ON SUNDAY 29 NOVEMBER — 32 MORE STORIES",
            font=hf, fill=NAVY)
     d.line([map_x0, bot_y0 + 16, map_x0 + map_w, bot_y0 + 16], fill=NAVY,
            width=2)
@@ -1101,7 +1108,7 @@ def render():
 
     # ---- bottom bar -----------------------------------------------------------
     d.rectangle([0, 978, W, H], fill=NAVY)
-    bl = "46 STORIES · 10 REGIONS · SUNDAY 29 NOVEMBER 2026"
+    bl = "45 STORIES · 10 REGIONS · SUNDAY 29 NOVEMBER 2026"
     d.text((MX, 986), bl, font=F.sans_b(11), fill=(255, 255, 255))
     br = "All times UTC unless noted"
     d.text((W - MX - tw(F.sans(11), br), 986), br, font=F.sans(11),
