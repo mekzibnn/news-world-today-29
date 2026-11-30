@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""verify.py — checks for news-image-20261129 v8.
+"""verify.py — checks for news-image-20261129 v9.
 Prints PASS/FAIL per check; exit 0 only when all pass.
 Checks: story count 50, regions 12, size 1024x1024, masthead margins >=20,
 title->subtitle gap >=6px, no over-2-line text in cards, all 13 black stat
-bands present and inside their pictorials, map red pins present, DATE CHECK
-present, legend above DATE CHECK.
+bands present and inside their pictorials, hemicycle wedges drawn,
+map red pins present, DATE CHECK present, legend above DATE CHECK.
 """
 import os
 import sys
@@ -131,10 +131,15 @@ def main():
     # defect: 112px, why + source invisible). A card with an unlabelled
     # "bar" (seat graphic / YES-NO bar) adds 8px (6px bar + 2px gap); a
     # labelled bar adds 14px (12px bar + 2px gap); its fractions must sum
-    # to 1.0 and each label must fit its segment. NOTE: a 2-line summary
-    # costs 26px, so with a bar + 1-line why a big card can only afford a
-    # 1-line summary (12+20+26+12+9+8 = 87 > 84) — v7 Spain/Taiwan keep
-    # 1-line summaries and put the extra context in the why line instead.
+    # to 1.0 and each label must fit its segment. A card with a
+    # "hemicycle" (v9 Spain: wedge parliament chart in the pictorial, the
+    # stacked bar is gone) adds 0px to the text block; its seat counts
+    # must sum to HEMICYCLE_TOTAL (350) and the majority (176) must be
+    # stated (stat strip: '187 / PP+Vox seats; 176 needed'). NOTE: a
+    # 2-line summary costs 26px, so with a bar + 1-line why a big card
+    # can only afford a 1-line summary (12+20+26+12+9+8 = 87 > 84) — v7
+    # Spain/Taiwan keep 1-line summaries and put the extra context in the
+    # why line instead.
     fit_bad = []
     for st in M.PICTURED[:3]:
         twd = (M.CW - 20) / 3.0 - 4
@@ -161,12 +166,40 @@ def main():
                             fit_bad.append(
                                 "%d bar label %r too wide for segment"
                                 % (st["num"], lab))
+        if st.get("hemicycle"):
+            hsum = sum(s for _, s in st["hemicycle"])
+            if hsum != M.HEMICYCLE_TOTAL:
+                fit_bad.append("%d hemicycle seats sum=%d (want %d)"
+                               % (st["num"], hsum, M.HEMICYCLE_TOTAL))
+            if M.HEMICYCLE_MAJORITY != 176:
+                fit_bad.append("hemicycle majority=%s (want 176)"
+                               % M.HEMICYCLE_MAJORITY)
+            if not any("176 needed" in cap for _, cap in M.STAT_STRIP):
+                fit_bad.append("majority 176 not stated in stat strip")
         if total > 84:
             fit_bad.append("%d total=%dpx (hl=%d sl=%d wl=%d bar=%s)"
                            % (st["num"], total, hl, sl, wl,
                               bool(st.get("bar"))))
     check("big-card text fits in card (<=84px)", not fit_bad,
           "; ".join(fit_bad) if fit_bad else "all 3 big cards <=84px")
+
+    # 6d. hemicycle wedges actually drawn in the Spain pictorial: each of
+    # the 5 party colours must appear inside the hemicycle box (x 138-242,
+    # y 206-260 — clear of the building on the left and the flag on the
+    # right, so no other element can fake a wedge colour).
+    hemi_bad = []
+    for col, seats in M.HEMICYCLE_SEATS:
+        cnt = 0
+        for yy in range(206, 261):
+            for xx in range(138, 243):
+                p = px[xx, yy]
+                if abs(p[0] - col[0]) < 25 and abs(p[1] - col[1]) < 25 \
+                        and abs(p[2] - col[2]) < 25:
+                    cnt += 1
+        if cnt < 50:
+            hemi_bad.append("colour %s seats=%d px=%d" % (col, seats, cnt))
+    check("hemicycle wedges drawn (5 party colours)", not hemi_bad,
+          "; ".join(hemi_bad) if hemi_bad else "all 5 colours present")
 
     # 6c. stat-strip captions fit on one line: the render draws only
     # cap_lines[0], so a caption wider than the cell silently loses its

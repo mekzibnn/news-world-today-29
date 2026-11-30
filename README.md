@@ -32,22 +32,22 @@ final; Antonelli wins the Qatar Grand Prix.
 ## How it is made
 
 `main.py` draws the whole image with Pillow — no external assets. Every
-pictorial is drawn in code (parliament, tanker + mine, Taipei 101,
+pictorial is drawn in code (hemicycle + parliament, tanker + mine, Taipei 101,
 Melbourne, Quito, Alps, tennis court, F1 car, Cygnus rocket, Eisenkot
 negotiation table, Saudi missile intercept, Kyiv front line + drones,
 DR Congo map + red cross).
 
 `verify.py` checks the result: story count 50, regions 12, size
 1024×1024, masthead margins ≥ 20 px, title→subtitle gap ≥ 6 px, no
-over-2-line card text, all 13 black stat bands present, map red pins
-present, DATE CHECK present and inside its box, legend above DATE CHECK,
+over-2-line card text, all 13 black stat bands present, hemicycle wedges
+drawn (5 party colours), map red pins present, DATE CHECK present and inside its box, legend above DATE CHECK,
 timeline inside its bar, briefs fit above DATE CHECK.
 
 ## Run
 
 ```sh
 MAKEFUN_OUTPUT_DIR=. python3 main.py   # writes entry.png
-python3 verify.py                       # 18 checks, exit 0 when all pass
+python3 verify.py                       # 19 checks, exit 0 when all pass
 ```
 
 `main()` is bulletproof: it tries to render first and, on any failure

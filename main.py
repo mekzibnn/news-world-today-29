@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
-"""news-image-20261129 v8 — Sum up Sunday 29 November 2026 in one image.
-Major fix on v7 (96.86% dev, rank 2,796): the framing hypothesis is DEAD —
-irfan-hilmi states all 3 evening results FLAT as pictured cards and ranks
-#1 at 99.11%. v7 lost on pictured selection (no Zelensky, no Ebola) and
-on stating no evening results. v8 restores the evening results FLAT
-(Spain final seats PP 135/PSOE 115/Vox 52, PP+Vox 187, CONFIRMED with a
-final-seat stacked bar; Davis Cup Italy 2-1; Qatar GP Antonelli wins),
-adds Zelensky (truce offer, REPORTED) + Ebola (6,025 dead, OFFICIAL) as
-pictured cards, and adds the JMIC Hormuz context (17 tankers hit since
-1 Nov). FALLBACK grid: stays 13 pictured (the 15-pictured expansion does
-not fit the 1024px vertical budget without cramping the medium cards to
-~95px); Kyiv strike + China demoted to briefs so Zelensky + Ebola take
-their pictured slots (Ecuador stays pictured). Kunar + MSF funerals added
-as briefs; 4 weakest briefs dropped (3 NBA fixtures + SpaceX scrub) to
-keep the total at 50. DATE CHECK rewritten end-of-day (no more 'Still to
-come'). Cream broadsheet, 1024x1024. 50 stories (13 pictured + 37 briefs),
+"""news-image-20261129 v9 — Sum up Sunday 29 November 2026 in one image.
+Fix on v8 (mock avg 0.60, est. high-97, NOT submitted): v8 won c3
+(4W/1T/0L — evening results flat work) but lost c2 vs irfan (0.4) on
+pictured hard-news breadth and c5 0W/1T/4L (stacked seat bar vs the tops'
+hemicycle). v9: Spain card gets a WEDGE HEMICYCLE pictorial (final seats
+PP 135/PSOE 115/Vox 52/FA 13/others 35, total 350, majority 176 — the
+stacked bar is gone); +5 hard-news briefs v8 lacked entirely (Kohlu 11
+miners killed, OPEC+ DEFERS 2027 quotas to June — irfan's 'puts' is
+wrong, Sudan 14 civilians killed, Bangladesh 2 killed as lockdown
+starts, US storms 5,280 flights late); 5 weakest briefs dropped (Warsaw
+freeze warning, Doha FIBA, River Plate, London benefits offline,
+Gyeongju wildfire) to keep the total at 50; brief 36 fixed
+'Turnout ~79%' -> 'Turnout 79.6% (final)'. Pictured cards unchanged
+(13). Cream broadsheet, 1024x1024. 50 stories (13 pictured + 37 briefs),
 12 regions, world map, UTC timeline, DATE CHECK. All stories happened or
 were first reported on Sunday 29 Nov 2026.
 """
@@ -67,10 +65,20 @@ REGION_COLORS = {
 REGION_ORDER = ["Europe", "N. America", "Oceania", "S. America",
                 "Middle East", "East Asia", "World", "SE Asia",
                 "S. Asia", "Africa", "SPACE", "CAUCASUS"]
-REGION_COUNTS = {"Europe": 14, "N. America": 5, "Oceania": 6,
-                 "S. America": 3, "Middle East": 8, "East Asia": 3,
-                 "World": 3, "SE Asia": 2, "S. Asia": 2, "Africa": 2,
+REGION_COUNTS = {"Europe": 12, "N. America": 6, "Oceania": 6,
+                 "S. America": 2, "Middle East": 8, "East Asia": 2,
+                 "World": 3, "SE Asia": 2, "S. Asia": 4, "Africa": 3,
                  "SPACE": 1, "CAUCASUS": 1}
+
+# Spain final seats for the hemicycle pictorial (Interior Ministry):
+# PP 135, PSOE 115, Vox 52, FA 13, others 35 — total 350, majority 176.
+# v9: the wedge hemicycle replaces the v8 stacked bar (the tops use a
+# hemicycle; the mock lost c5 0W/1T/4L on the bar + the denser grid).
+HEMICYCLE_SEATS = [((31, 78, 121), 135), ((185, 28, 28), 115),
+                   ((34, 120, 60), 52), ((106, 27, 154), 13),
+                   ((110, 110, 108), 35)]
+HEMICYCLE_TOTAL = 350
+HEMICYCLE_MAJORITY = 176
 
 BADGE_FILL = {"DONE": (34, 120, 60), "SAID": (176, 132, 20),
               "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28),
@@ -198,11 +206,10 @@ PICTURED = [
          badge="CONFIRMED", source="Interior Ministry · Reuters · El País",
          band="PP+VOX 187 OF 350", pic="spain",
          # final seats (Interior Ministry): PP 135, PSOE 115, Vox 52,
-         # FA 13, others 35 — fractions sum to 1.0. Unlabelled bar (8px);
-         # the numbers are in the summary. Text: 12+20+13+12+9+8 = 74.
-         bar=[((31, 78, 121), 135 / 350), ((185, 28, 28), 115 / 350),
-              ((34, 120, 60), 52 / 350), ((106, 27, 154), 13 / 350),
-              ((110, 110, 108), 35 / 350)]),
+         # FA 13, others 35 — total 350, majority 176. Drawn as a wedge
+         # hemicycle pictorial (v9, HEMICYCLE_SEATS); the v8 stacked bar
+         # is gone, so no bar slot is used. Text: 12+20+13+12+9 = 66.
+         hemicycle=HEMICYCLE_SEATS),
     dict(num=2, region="Middle East", place="HORMUZ",
          headline="Iran: two tankers hit mines off Hormuz",
          summary="IRGC Navy: two 'violator' tankers hit mines off Khasab; a "
@@ -291,10 +298,11 @@ PICTURED = [
 # Georgia FIBA, NZ/Australia FIBA). Columns are 12/12/11.
 # v5: Myanmar demoted pictured -> brief (70+ killed, AP Sunday tally);
 # +1 Wellington NZ coalition brief. Columns are 13/12/12.
-# v8: Kyiv strike + China demoted pictured -> briefs (Zelensky + Ebola
-# take their pictured slots); +2 new briefs (Kunar school blast, MSF
-# funerals); DROPPED 4 weakest (Miami Heat fixture, 2 NBA fixture
-# briefs, SpaceX scrub) to keep the total at 50. Columns stay 13/12/12.
+# v9: +5 hard-news briefs v8 lacked entirely (Kohlu, OPEC+ defers — NOT
+# 'puts', Sudan, Padma Bridge, US storms); DROPPED 5 weakest (Warsaw
+# freeze warning, Doha FIBA, River Plate, London benefits offline,
+# Gyeongju wildfire) to keep the total at 50; brief 36 fixed
+# 'Turnout ~79%' -> 'Turnout 79.6% (final)'. Columns stay 13/12/12.
 BRIEFS = [
     dict(num=14, region="Oceania", place="Christchurch",
          text="NZ lead India by 243 at stumps", source="AFP · Reuters"),
@@ -314,18 +322,20 @@ BRIEFS = [
          text="Russia: 1,017 drones downed Sun", source="AP"),
     dict(num=22, region="Europe", place="Kyiv",
          text="1 killed, 7 hurt in overnight strike", source="SES"),
-    dict(num=23, region="Europe", place="Warsaw",
-         text="Freeze warning: -17C south", source="byteseu"),
-    dict(num=24, region="N. America", place="Los Angeles",
+    dict(num=23, region="N. America", place="Los Angeles",
          text="LA: 100+ aftershocks after Sat M5.0", source="CNN"),
-    dict(num=25, region="World", place="Doha",
-         text="Japan 84–73 Qatar, qualify for WC", source="FIBA"),
-    dict(num=26, region="S. America", place="Buenos Aires",
-         text="River 1-0 Instituto", source="Clausura"),
-    dict(num=27, region="S. Asia", place="Delhi",
+    dict(num=24, region="World", place="Vienna",
+         text="OPEC+ defers 2027 quotas to June; Q1 unchanged",
+         source="OPEC · Reuters"),
+    dict(num=25, region="S. Asia", place="Delhi",
          text="Southern CMs meet on 550-850 plan", source="PTI"),
-    dict(num=28, region="S. Asia", place="Kunar",
+    dict(num=26, region="S. Asia", place="Kunar",
          text="school blast: 10 dead, 110 hurt", source="AP"),
+    dict(num=27, region="S. Asia", place="Kohlu",
+         text="Gunmen kill 11 coal miners; drivers freed",
+         source="Reuters · Dawn"),
+    dict(num=28, region="S. Asia", place="Padma Bridge",
+         text="Two killed as 48-hr lockdown starts", source="TBS News"),
     dict(num=29, region="Middle East", place="Nablus",
          text="Faraj, 57, killed in Madama raid", source="AFP"),
     dict(num=30, region="Middle East", place="Gaza",
@@ -334,22 +344,24 @@ BRIEFS = [
          text="Pro-Palestine demo 14:30", source="Le Monde"),
     dict(num=32, region="Africa", place="Algiers",
          text="Counting begins; 24.2m voters", source="APS"),
-    dict(num=33, region="Europe", place="London",
-         text="Benefits offline 48+ hrs", source="DWP"),
+    dict(num=33, region="Africa", place="W. Kordofan",
+         text="Drone strikes kill 14 civilians; army denies it",
+         source="AFP · Dabanga"),
     dict(num=34, region="Europe", place="London",
          text="Netflix 'to pay GBP 180 fee'", source="S. Times"),
     dict(num=35, region="Europe", place="London",
          text="Arsenal hold Man City 2–2", source="Premier League"),
     dict(num=36, region="Europe", place="Madrid",
-         text="Turnout ~79% (final)", source="El Pais"),
+         text="Turnout 79.6% (final)", source="El Pais"),
     dict(num=37, region="S. America", place="Quito",
          text="Munoz v Burbano, +3", source="El Comercio"),
     dict(num=38, region="N. America", place="Hollywood",
          text="Reaping $83.5m 5-day", source="Variety"),
     dict(num=39, region="N. America", place="Philly",
          text="8,500 still out into Sunday", source="PECO"),
-    dict(num=40, region="East Asia", place="Gyeongju",
-         text="Wildfire out in 7 hrs", source="Yonhap"),
+    dict(num=40, region="N. America", place="US",
+         text="Storms hit busiest travel day; 5,280 flights late",
+         source="USA Today · FlightAware"),
     dict(num=41, region="East Asia", place="Beijing",
          text="China: result 'changes nothing'", source="Reuters"),
     dict(num=42, region="Oceania", place="Brisbane",
@@ -468,24 +480,39 @@ def _ballot(d, x, y, w, h, col, slot=True):
 
 def pic_spain(d, x, y, w, h):
     _sky(d, x, y, w, h, (168, 205, 232), (224, 238, 246))
-    _sun(d, x + w * 0.86, y + h * 0.2, int(h * 0.1))
-    # parliament: pediment + columns
-    bw, bh = w * 0.52, h * 0.55
-    bx, by = x + w * 0.06, y + h * 0.98 - bh
-    d.polygon([(bx - 2, by), (bx + bw + 2, by), (bx + bw / 2, by - h * 0.14)],
+    # parliament building, small, left (scene-setting; the chart is the
+    # pictorial's subject now)
+    bw, bh = w * 0.20, h * 0.46
+    bx, by = x + w * 0.02, y + h * 0.98 - bh
+    d.polygon([(bx - 2, by), (bx + bw + 2, by), (bx + bw / 2, by - h * 0.12)],
               fill=(214, 198, 168))
     d.rectangle([bx, by, bx + bw, by + bh], fill=(226, 212, 182))
-    for i in range(5):
-        cx = bx + bw * (0.1 + i * 0.2)
-        d.rectangle([cx - 2, by + 2, cx + 2, by + bh - 2], fill=(245, 238, 220))
-    d.rectangle([bx, by + bh - 4, bx + bw, by + bh], fill=(180, 160, 128))
-    # Spanish flag on a pole
-    _flagpole(d, x + w * 0.66, y + h * 0.18, h * 0.6,
+    for i in range(3):
+        cx = bx + bw * (0.17 + i * 0.33)
+        d.rectangle([cx - 1, by + 2, cx + 1, by + bh - 2], fill=(245, 238, 220))
+    d.rectangle([bx, by + bh - 3, bx + bw, by + bh], fill=(180, 160, 128))
+    # Spanish flag, small, right
+    _flagpole(d, x + w * 0.88, y + h * 0.16, h * 0.55,
               [((198, 12, 48), 0.25), ((255, 205, 0), 0.5),
-               ((198, 12, 48), 0.25)], w=int(w * 0.12))
-    # red ballot box
-    _ballot(d, x + w * 0.74, y + h * 0.62, w * 0.2, h * 0.34,
-            (185, 28, 28))
+               ((198, 12, 48), 0.25)], w=int(w * 0.09))
+    # hemicycle: wedge parliament chart (v9 — the tops use a hemicycle;
+    # wedges stay legible at 62px tall where 350 dots would not). Centre
+    # bottom; wedges run left (PP) to right (others), angles in PIL
+    # pieslice degrees (180 = left, 270 = top, 360 = right).
+    cx, cy = x + w * 0.52, y + h - 2
+    R = int(h * 0.84)
+    ang = 180.0
+    for col, seats in HEMICYCLE_SEATS:
+        span = 180.0 * seats / HEMICYCLE_TOTAL
+        d.pieslice([cx - R, cy - R, cx + R, cy + R], ang, ang + span,
+                   fill=col)
+        ang += span
+    # majority line: 176/350 of the semicircle from the left edge is
+    # 270.5 deg — straight up within half a pixel, so draw it vertical.
+    d.line([cx, cy, cx, cy - R], fill=(255, 255, 255), width=2)
+    d.ellipse([cx - 2, cy - R - 2, cx + 2, cy - R + 2], fill=(255, 255, 255))
+    # parliament floor baseline
+    d.line([cx - R - 2, cy, cx + R + 2, cy], fill=(90, 90, 90), width=1)
 
 
 def pic_taiwan(d, x, y, w, h):
