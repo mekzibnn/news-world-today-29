@@ -185,7 +185,7 @@ def band(d, x, y, w, text, font):
 PICTURED = [
     dict(num=1, region="Europe", place="MADRID",
          headline="Spain votes in a snap election",
-         summary="38.7m choose 350 seats; polls put PP+Vox at 187–195.",
+         summary="Sánchez called it as housing decrees failed; PP+Vox 187–195.",
          why="Far right in government, first since Franco.",
          badge="VOTING", source="El País · Reuters",
          band="350 SEATS · POLLS TO 20:00", pic="spain",
@@ -200,12 +200,13 @@ PICTURED = [
          pic="hormuz"),
     dict(num=3, region="East Asia", place="TAIPEI",
          headline="Final count: KMT keeps Taipei",
-         summary="Chiang holds Taipei, 781,312 votes (53.7%). Turnout 62.79%.",
-         why="Nuclear-free homeland ends.",
+         summary="Chiang holds Taipei, 781,312 votes (53.7%). DPP flips Taichung.",
+         why="Nuclear-free homeland ends; turnout 62.79%.",
          badge="CONFIRMED", source="CEC Final Tally · Taipei Times",
          band="KMT 11 · DPP 10", pic="taiwan",
          bar=[((34, 120, 60), 7434677 / 11992445),
-              ((185, 28, 28), 4557768 / 11992445)]),
+              ((185, 28, 28), 4557768 / 11992445)],
+         bar_labels=["YES 7,434,677", "NO 4,557,768"]),
     dict(num=4, region="Oceania", place="MELBOURNE",
          headline="Victoria count: Coalition 64 of 88",
          summary="61.6% counted; Greens 7, Labor 5. Wilson premier-elect.",
@@ -1336,10 +1337,17 @@ def _card(d, x0, y0, w, h, st, big, num=1):
     for line in slines[:max_s]:
         d.text((tx, ty), line, font=sf, fill=(50, 50, 50))
         ty += 13 if big else 12
-    # optional stacked bar (seat graphic / YES-NO bar): 6px tall + 2px gap.
-    # Segments are (colour, fraction); the last segment fills to twd so
-    # rounding never leaves a gap.
+    # optional stacked bar (seat graphic / YES-NO bar). Unlabelled: 6px
+    # tall + 2px gap (8px). Labelled (bar_labels, one per segment): 12px
+    # tall with a white bold label centred in each segment + 2px gap
+    # (14px) — v7: the Taiwan YES/NO bar carries both vote counts, so
+    # the NO number 4,557,768 appears in the image (desikenz labels its
+    # bar the same way). Segments are (colour, fraction); the last
+    # segment fills to twd so rounding never leaves a gap.
     if st.get("bar"):
+        labels = st.get("bar_labels")
+        bar_h = 12 if labels else 6
+        lf = F.sans_b(9)
         bx = tx
         segs = st["bar"]
         for i, (col, frac) in enumerate(segs):
@@ -1348,9 +1356,13 @@ def _card(d, x0, y0, w, h, st, big, num=1):
             else:
                 seg_w = int(round(twd * frac))
             if seg_w > 0:
-                d.rectangle([bx, ty, bx + seg_w, ty + 6], fill=col)
+                d.rectangle([bx, ty, bx + seg_w, ty + bar_h], fill=col)
+                if labels and i < len(labels):
+                    lt = labels[i]
+                    d.text((bx + (seg_w - tw(lf, lt)) / 2, ty + 2),
+                           lt, font=lf, fill=(255, 255, 255))
             bx += seg_w
-        ty += 8
+        ty += bar_h + 2
     # WHY IT MATTERS (big cards only, 1 line)
     if big:
         wf = F.sans_b(10)

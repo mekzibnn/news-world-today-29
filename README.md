@@ -21,9 +21,11 @@ competition.
 - A red-bordered DATE CHECK: every story happened or was first reported
   on Sunday 29 November 2026; other days' news is listed as left out.
 
-Biggest stories: Spain votes in a snap election (polls: PP+Vox 187–195);
-Iran says two tankers hit mines off Hormuz; final count: KMT keeps Taipei
-(KMT 11, DPP 10); Davis Cup final today; Russell on pole in Qatar.
+Biggest stories: Spain votes in a snap election — Sánchez called it as
+housing decrees failed (polls: PP+Vox 187–195); Iran says two tankers
+hit mines off Hormuz; final count: KMT keeps Taipei (KMT 11, DPP 10;
+DPP flips Taichung; YES 7,434,677 · NO 4,557,768); Davis Cup final
+today; Russell on pole in Qatar.
 
 ## How it is made
 

@@ -128,9 +128,13 @@ def main():
     # the medium row starts at y=370). A 2-line headline + 3-line summary
     # passes check 6 but overflows: the 3rd summary line, the why line and
     # the source get drawn UNDER the medium-row pictorials (v4 Hormuz
-    # defect: 112px, why + source invisible). A card with a "bar" (seat
-    # graphic / YES-NO bar) adds 8px (6px bar + 2px gap); its fractions
-    # must sum to 1.0.
+    # defect: 112px, why + source invisible). A card with an unlabelled
+    # "bar" (seat graphic / YES-NO bar) adds 8px (6px bar + 2px gap); a
+    # labelled bar adds 14px (12px bar + 2px gap); its fractions must sum
+    # to 1.0 and each label must fit its segment. NOTE: a 2-line summary
+    # costs 26px, so with a bar + 1-line why a big card can only afford a
+    # 1-line summary (12+20+26+12+9+8 = 87 > 84) — v7 Spain/Taiwan keep
+    # 1-line summaries and put the extra context in the why line instead.
     fit_bad = []
     for st in M.PICTURED[:3]:
         twd = (M.CW - 20) / 3.0 - 4
@@ -140,11 +144,23 @@ def main():
                         twd))
         total = 12 + hl * 20 + sl * 13 + wl * 12 + 9
         if st.get("bar"):
-            total += 8
+            labelled = bool(st.get("bar_labels"))
+            total += 14 if labelled else 8
             fsum = sum(f for _, f in st["bar"])
             if abs(fsum - 1.0) > 0.01:
                 fit_bad.append("%d bar fractions sum=%.3f"
                                % (st["num"], fsum))
+            if labelled:
+                if len(st["bar_labels"]) != len(st["bar"]):
+                    fit_bad.append("%d bar_labels != bar segments"
+                                   % st["num"])
+                else:
+                    for (col, frac), lab in zip(st["bar"],
+                                                st["bar_labels"]):
+                        if M.tw(M.F.sans_b(9), lab) > twd * frac - 4:
+                            fit_bad.append(
+                                "%d bar label %r too wide for segment"
+                                % (st["num"], lab))
         if total > 84:
             fit_bad.append("%d total=%dpx (hl=%d sl=%d wl=%d bar=%s)"
                            % (st["num"], total, hl, sl, wl,
