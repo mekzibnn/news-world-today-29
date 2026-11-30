@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""verify.py — checks for news-image-20261129 v4.
+"""verify.py — checks for news-image-20261129 v5.
 Prints PASS/FAIL per check; exit 0 only when all pass.
-Checks: story count 48, regions 12, size 1024x1024, masthead margins >=20,
+Checks: story count 50, regions 12, size 1024x1024, masthead margins >=20,
 title->subtitle gap >=6px, no over-2-line text in cards, all 13 black stat
 bands present and inside their pictorials, map red pins present, DATE CHECK
 present, legend above DATE CHECK.
@@ -40,19 +40,27 @@ def main():
     # 1. size
     check("size 1024x1024", img.size == (1024, 1024), str(img.size))
 
-    # 2. story count = 48 (13 pictured + 35 briefs)
+    # 2. story count = 50 (13 pictured + 37 briefs)
     total = len(M.PICTURED) + len(M.BRIEFS)
-    check("story count 48", total == 48 and len(M.PICTURED) == 13
-          and len(M.BRIEFS) == 35,
+    check("story count 50", total == 50 and len(M.PICTURED) == 13
+          and len(M.BRIEFS) == 37,
           "pictured=%d briefs=%d total=%d" % (len(M.PICTURED),
                                               len(M.BRIEFS), total))
 
-    # 3. regions = 12, counts sum to 48
+    # 3. regions = 12, counts sum to 50
     regs = set([s["region"] for s in M.PICTURED] +
                [b["region"] for b in M.BRIEFS])
     ssum = sum(M.REGION_COUNTS.values())
-    check("regions 12", len(regs) == 12 and ssum == 48,
+    check("regions 12", len(regs) == 12 and ssum == 50,
           "regions=%d sum=%d" % (len(regs), ssum))
+    # region counts must match the actual data (pictured + briefs)
+    from collections import Counter as _C
+    actual = _C([s["region"] for s in M.PICTURED] +
+                [b["region"] for b in M.BRIEFS])
+    mism = ["%s data=%d bar=%d" % (r, actual.get(r, 0), M.REGION_COUNTS[r])
+            for r in M.REGION_ORDER if actual.get(r, 0) != M.REGION_COUNTS[r]]
+    check("region counts match data", not mism,
+          "; ".join(mism) if mism else "all 12 counts match")
 
     # 4. masthead margins (left >=20, right >=20) — scan row y=14 in navy bar
     navy = M.NAVY
@@ -120,7 +128,9 @@ def main():
     # the medium row starts at y=370). A 2-line headline + 3-line summary
     # passes check 6 but overflows: the 3rd summary line, the why line and
     # the source get drawn UNDER the medium-row pictorials (v4 Hormuz
-    # defect: 112px, why + source invisible).
+    # defect: 112px, why + source invisible). A card with a "bar" (seat
+    # graphic / YES-NO bar) adds 8px (6px bar + 2px gap); its fractions
+    # must sum to 1.0.
     fit_bad = []
     for st in M.PICTURED[:3]:
         twd = (M.CW - 20) / 3.0 - 4
@@ -129,9 +139,16 @@ def main():
         wl = len(M.wrap("WHY IT MATTERS: " + st["why"], M.F.sans_b(10),
                         twd))
         total = 12 + hl * 20 + sl * 13 + wl * 12 + 9
+        if st.get("bar"):
+            total += 8
+            fsum = sum(f for _, f in st["bar"])
+            if abs(fsum - 1.0) > 0.01:
+                fit_bad.append("%d bar fractions sum=%.3f"
+                               % (st["num"], fsum))
         if total > 84:
-            fit_bad.append("%d total=%dpx (hl=%d sl=%d wl=%d)"
-                           % (st["num"], total, hl, sl, wl))
+            fit_bad.append("%d total=%dpx (hl=%d sl=%d wl=%d bar=%s)"
+                           % (st["num"], total, hl, sl, wl,
+                              bool(st.get("bar"))))
     check("big-card text fits in card (<=84px)", not fit_bad,
           "; ".join(fit_bad) if fit_bad else "all 3 big cards <=84px")
 
@@ -193,21 +210,28 @@ def main():
           "red pixels in map=%d" % pin_px)
 
     # 8b. map key labels: pin 1 must be Madrid (Spain), never Asadabad
-    # (the previous day's Kunar label); pin 2 must be Hormuz (the new lead
-    # card) and pin 13 Kyiv (moved from big to medium in v4). Checks the
-    # PIN_KEY data, the rendered key-line strings, and that the wrong
-    # label is gone entirely.
+    # (the previous day's Kunar label); pin 2 must be Hormuz (the lead
+    # card); v5: pin 3 = Taipei (new lead card), pin 12 = Kyiv (moved
+    # from 13), pin 13 = Beijing (China demoted to medium card 13).
+    # Checks the PIN_KEY data, the rendered key-line strings, and that
+    # the wrong label is gone entirely.
     src = open(os.path.join(HERE, "main.py")).read()
     pin1 = dict(M.PIN_KEY).get(1)
     pin2 = dict(M.PIN_KEY).get(2)
+    pin3 = dict(M.PIN_KEY).get(3)
+    pin12 = dict(M.PIN_KEY).get(12)
     pin13 = dict(M.PIN_KEY).get(13)
     check("map key pin 1 = Madrid, no Asadabad", pin1 == "Madrid"
           and "1 Madrid" in src and "Asadabad" not in src,
           "PIN_KEY[1]=%s, '1 Madrid' in src=%s, 'Asadabad' in src=%s"
           % (pin1, "1 Madrid" in src, "Asadabad" in src))
-    check("map key pin 2 = Hormuz, pin 13 = Kyiv", pin2 == "Hormuz"
-          and pin13 == "Kyiv" and "2 Hormuz" in src and "13 Kyiv" in src,
-          "PIN_KEY[2]=%s PIN_KEY[13]=%s" % (pin2, pin13))
+    check("map key pin 3 = Taipei, pin 12 = Kyiv, pin 13 = Beijing",
+          pin2 == "Hormuz" and pin3 == "Taipei" and pin12 == "Kyiv"
+          and pin13 == "Beijing" and "2 Hormuz" in src
+          and "3 Taipei" in src and "12 Kyiv" in src
+          and "13 Beijing" in src,
+          "PIN_KEY[2]=%s PIN_KEY[3]=%s PIN_KEY[12]=%s PIN_KEY[13]=%s"
+          % (pin2, pin3, pin12, pin13))
 
     # 9. DATE CHECK present (red border at y=888, label text below)
     border_px = 0
@@ -246,12 +270,12 @@ def main():
     check("timeline fits in bar", tx - 14 < 1000,
           "last entry right edge x=%d (bar ends 1000)" % (tx - 14))
 
-    # 11. briefs fit: simulate the brief layout (columns 12/12/11);
+    # 11. briefs fit: simulate the brief layout (columns 13/12/12);
     # last line must end < 886
     col_w = (M.CW - 306 - 10) / 3.0
     bf = M.F.sans(9)
     worst_end = 0
-    col_bounds = [(0, 12), (12, 24), (24, 35)]
+    col_bounds = [(0, 13), (13, 25), (25, 37)]
     for col in range(3):
         by = 674 + 22
         for b in M.BRIEFS[col_bounds[col][0]:col_bounds[col][1]]:

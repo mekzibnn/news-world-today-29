@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""news-image-20261129 v4 — Sum up Sunday 29 November 2026 in one image.
-Targeted fix on v3: FINAL numbers (Spain PP 135/PSOE 117/Vox 51, PP+Vox
-186, turnout ~79% highest since 1982; Arsenal-City 2-2, Timber 83';
-Spain win Davis Cup 2-1); NEW Hormuz lead card (IRGC Sunday mine claim,
-CLAIM, ships unnamed); +3 stories (Sirik fishing boat, Georgia FIBA,
-NZ/Australia FIBA) + Cygnus reclassified to SPACE; $6.4BN card demoted
-to a brief; OPEC+ brief removed (replaced by Hormuz lead). Cream
-broadsheet, 1024x1024. 48 stories (13 pictured + 35 briefs), 12 regions,
-world map, UTC timeline, DATE CHECK. All stories happened or were first
-reported on Sunday 29 Nov 2026.
+"""news-image-20261129 v5 — Sum up Sunday 29 November 2026 in one image.
+Targeted fix on v4: Davis Cup winner CORRECTED (Italy won 2-1, NOT Spain;
+set scores now confirmed); Spain final numbers corrected (PSOE 115, Vox
+52, PP+Vox 187); NEW Taiwan lead card (final count KMT 11/DPP 10, YES
+7,434,677) with YES/NO bar; China demoted big -> medium; Myanmar
+demoted to a brief (70+ killed, AP Sunday tally); +1 story (Wellington
+NZ coalition); seat graphic on the Spain card; stat strip now carries
+the Taiwan YES number; timeline extended to 19:00. Cream broadsheet,
+1024x1024. 50 stories (13 pictured + 37 briefs), 12 regions, world map,
+UTC timeline, DATE CHECK. All stories happened or were first reported
+on Sunday 29 Nov 2026.
 """
 import os
 import shutil
@@ -59,13 +60,14 @@ REGION_COLORS = {
 REGION_ORDER = ["Europe", "N. America", "Oceania", "S. America",
                 "Middle East", "East Asia", "World", "SE Asia",
                 "S. Asia", "Africa", "SPACE", "CAUCASUS"]
-REGION_COUNTS = {"Europe": 13, "N. America": 9, "Oceania": 5,
-                 "S. America": 3, "Middle East": 7, "East Asia": 2,
+REGION_COUNTS = {"Europe": 13, "N. America": 9, "Oceania": 6,
+                 "S. America": 3, "Middle East": 7, "East Asia": 3,
                  "World": 3, "SE Asia": 2, "S. Asia": 1, "Africa": 1,
                  "SPACE": 1, "CAUCASUS": 1}
 
 BADGE_FILL = {"DONE": (34, 120, 60), "SAID": (176, 132, 20),
-              "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28)}
+              "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28),
+              "CONFIRMED": (34, 120, 60)}
 
 # ---------------------------------------------------------------- fonts
 _SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
@@ -183,11 +185,13 @@ def band(d, x, y, w, text, font):
 PICTURED = [
     dict(num=1, region="Europe", place="MADRID",
          headline="PP wins Spain vote; Vox kingmaker",
-         summary="PP 135, PSOE 117, Vox 51, FA 13. PP+Vox 186, above the "
-                 "176 majority. Turnout ~79%, highest since 1982.",
+         summary="PP 135, PSOE 115, Vox 52, FA 13. Above the 176 majority.",
          why="Feijóo not yet PM — no coalition yet.",
          badge="REPORTED", source="Interior Ministry · Reuters",
-         band="PP+VOX 186", pic="spain"),
+         band="PP+VOX 187", pic="spain",
+         bar=[((31, 78, 121), 135 / 350), ((185, 28, 28), 115 / 350),
+              ((34, 120, 60), 52 / 350), ((106, 27, 154), 13 / 350),
+              ((110, 110, 108), 35 / 350)]),
     dict(num=2, region="Middle East", place="HORMUZ",
          headline="Iran: two tankers hit mines off Hormuz",
          summary="IRGC Navy: two 'violator' tankers hit mines off Khasab; a "
@@ -195,13 +199,14 @@ PICTURED = [
          why="Oil's chokepoint shuts on a rumour.",
          badge="CLAIM", source="IRGC · Tasnim", band="TWO TANKERS — CLAIM",
          pic="hormuz"),
-    dict(num=3, region="East Asia", place="BEIJING",
-         headline="China: 'reunification cannot be stopped'",
-         summary="Beijing answers Taiwan's vote; DPP doubled its cities to 10 "
-                 "but lost Taipei. China won't talk to Lai.",
-         why="Chiang now a 2028 hope.",
-         badge="REPORTED", source="Reuters", band="DPP 5→10",
-         pic="taiwan"),
+    dict(num=3, region="East Asia", place="TAIPEI",
+         headline="Final count: KMT keeps Taipei",
+         summary="KMT 11, DPP 10, 1 ind. Chiang holds Taipei (53.7%).",
+         why="Nuclear-free homeland ends.",
+         badge="CONFIRMED", source="CEC Final Tally · Taipei Times",
+         band="KMT 11 · DPP 10", pic="taiwan",
+         bar=[((34, 120, 60), 7434677 / 11992445),
+              ((185, 28, 28), 4557768 / 11992445)]),
     dict(num=4, region="Oceania", place="MELBOURNE",
          headline="Victoria count: Coalition 64 of 88",
          summary="61.6% counted; Greens 7, Labor 5. Wilson premier-elect.",
@@ -222,10 +227,11 @@ PICTURED = [
          badge="REPORTED", source="SRF · admin.ch", band="2 PASS, 2 FAIL",
          pic="swiss"),
     dict(num=7, region="Europe", place="BOLOGNA",
-         headline="Spain win Davis Cup 2–1",
-         summary="Musetti beats Jodar; Alcaraz beats Cobolli; doubles seals "
-                 "Spain's 7th title.",
-         badge="REPORTED", source="AP · BBC Sport", band="SPAIN 2–1",
+         headline="Italy win Davis Cup 2–1",
+         summary="Musetti d. Jodar 6-7(4), 6-2, 6-1; Alcaraz d. Cobolli "
+                 "6-2, 7-6(4); doubles 6-2, 7-5.",
+         why="Italy's 4th straight title; Spain denied a 7th.",
+         badge="REPORTED", source="ATP · Reuters", band="ITALY 2–1",
          pic="daviscup"),
     dict(num=8, region="Middle East", place="LUSAIL",
          headline="Antonelli wins Qatar GP",
@@ -253,20 +259,22 @@ PICTURED = [
                  "Merseyside derby 1–1.",
          badge="REPORTED", source="Premier League", band="2–2",
          pic="football"),
-    dict(num=12, region="SE Asia", place="MOE BYE",
-         headline="Myanmar strikes: 59 killed in 3 days",
-         summary="Yonhap tally: 21 at a wedding, 9 at a market, 29 at a school.",
-         badge="REPORTED", source="Yonhap", band="59 KILLED",
-         pic="myanmar"),
-    dict(num=13, region="Europe", place="KYIV",
+    dict(num=12, region="Europe", place="KYIV",
          headline="Kyiv hit overnight: 1 killed, 7 hurt",
          summary="SES: 1 killed, 7 hurt in the capital; Klitschko counts 15 "
                  "victims, 8 in hospital.",
          badge="REPORTED", source="SES · Klitschko", band="1 KILLED · 7 HURT",
          pic="kyiv"),
+    dict(num=13, region="East Asia", place="BEIJING",
+         headline="China: 'reunification cannot be stopped'",
+         summary="DPP doubled its cities to 10 but lost Taipei. Beijing "
+                 "won't talk to Lai.",
+         why="Chiang now a 2028 hope.",
+         badge="REPORTED", source="Reuters", band="DPP 5→10",
+         pic="beijing"),
 ]
 
-# 35 briefs (numbers 14-48). Fields: num, region, place, text, source.
+# 37 briefs (numbers 14-50). Fields: num, region, place, text, source.
 # Kept short so each fits one line in its column (9px, source inline).
 # v3: B1-B12 football fixtures replaced by HB1-HB7 + HB9-HB12 (hard news);
 # HB8 Kamchatka DROPPED (quake origin Sat 28 Nov 13:15 UTC, not Sunday).
@@ -274,6 +282,8 @@ PICTURED = [
 # $6.4BN spending card demoted to a brief; FIBA Japan fixture -> result
 # 84-73; Madrid turnout -> ~79% final; +3 new briefs (Sirik fishing boat,
 # Georgia FIBA, NZ/Australia FIBA). Columns are 12/12/11.
+# v5: Myanmar demoted pictured -> brief (70+ killed, AP Sunday tally);
+# +1 Wellington NZ coalition brief. Columns are 13/12/12.
 BRIEFS = [
     dict(num=14, region="Middle East", place="Tel Aviv",
          text="Eisenkot rejects power-share", source="Reuters"),
@@ -336,7 +346,7 @@ BRIEFS = [
     dict(num=43, region="World", place="Mexico City",
          text="1,530 Zapatistas arrive", source="AP"),
     dict(num=44, region="World", place="Chess",
-         text="Gukesh-Sindarov 2-2, Game 5", source="Chess.com"),
+         text="Gukesh-Sindarov 2-2", source="Chess.com"),
     dict(num=45, region="N. America", place="US",
          text="Online spending forecast $6.4bn", source="Adobe"),
     dict(num=46, region="Middle East", place="Sirik",
@@ -345,15 +355,20 @@ BRIEFS = [
          text="92–78 Portugal, one win from WC", source="FIBA"),
     dict(num=48, region="Oceania", place="FIBA",
          text="NZ, Australia also qualify for WC", source="Eurohoops"),
+    dict(num=49, region="SE Asia", place="Myanmar",
+         text="70+ killed in strikes", source="AP · AFP"),
+    dict(num=50, region="Oceania", place="Wellington",
+         text="Luxon courts centrists; coalition 1 seat short",
+         source="Reuters"),
 ]
 
 STAT_STRIP = [
-    ("PP+VOX 186", "seats, Spain — final"),
-    ("59", "killed in Myanmar strikes (3 days)"),
+    ("PP+VOX 187", "seats, Spain — final"),
+    ("70+", "killed in Myanmar strikes (3 days)"),
     ("64", "Coalition seats, Victoria (of 88)"),
     ("79%", "turnout, Spain — best since 1982"),
     ("1,017", "drones Russia says it downed"),
-    ("243", "NZ lead at stumps, day 3"),
+    ("7,434,677", "YES votes, Taiwan referendum"),
 ]
 
 TIMELINE = [
@@ -363,24 +378,25 @@ TIMELINE = [
     ("08:00", "Spain polls open"),
     ("11:00", "Swiss polls close"),
     ("14:00", "Davis Cup final"),
+    ("19:00", "Spain polls close"),
 ]
 
 DATE_CHECK = (
     "Every story happened or was first reported on Sunday 29 November 2026. "
-    "Left out as other days' news: Kunar blast (Sat); Taiwan vote + "
-    "referendum; Victoria election; Black Friday $13.1bn; Myanmar wedding + "
+    "Left out as other days' news: Kunar blast (Sat); Taiwan vote (Sat); "
+    "Victoria election; Black Friday $13.1bn; Myanmar wedding + "
     "Mrauk-U strikes; MSF Gaza (Fri); Tirana/France protests; LA quake "
     "M5.0; Macy's parade; Qatar GP qual.; Davis Cup semis; "
-    "Banco Master arrest; Ghana 2-1 Ecuador; Gukesh Game 4; Honduras "
-    "crash (Sat); United Fidelity Bank; Germany budget; Mackenzie "
-    "verdict; India delimitation; Karua bid (Fri); Burnham EU "
-    "reset; Magway strike (Thu); Bangkok blast (Thu); Japan quake "
-    "(8 Nov); US Marines Okinawa; Starlink Iran (Sat); SAP hack (Thu); "
-    "Anthropic S-1; ICC Duterte (Mon); Kosovo protests (Sat); Kamchatka "
-    "(Sat); OpenAI v Apple (Fri); Tbilisi rally (Sat); India hockey "
-    "(Sat); South Sudan vote (Sat); S&P S. Africa (Fri); Nigeria boat "
-    "(20 Nov); Mlambo-Ngcuka (20 Nov); Myanmar toll (Thu-Sat). "
-    "Markets closed Sunday."
+    "Honduras crash (Sat); Magway strike (Thu); Bangkok blast (Thu); "
+    "Japan quake (8 Nov); US Marines Okinawa; Starlink Iran (Sat); "
+    "SAP hack (Thu); Anthropic S-1; ICC Duterte (Mon); Kosovo protests "
+    "(Sat); Kamchatka (Sat); OpenAI v Apple (Fri); Tbilisi rally (Sat); "
+    "India hockey (Sat); South Sudan vote (Sat); S&P S. Africa (Fri); "
+    "Nigeria boat (20 Nov); Mlambo-Ngcuka (20 Nov); Krasnodar (Thu); "
+    "Lima crash (Thu); Falklands (Sat); Mike Love (Sat); MSF funerals "
+    "(Sat); El Hierro (Fri); Kuwait (Thu); UK migration (Thu); Paris "
+    "vigilantes (Sat); Beijing drills (Fri); Sanaa (Sat); Costa Rica "
+    "(Thu). Markets closed Sunday."
 )
 
 SOURCES = ("Sources: Reuters · AP · AFP · BBC · El Pais · Yonhap · NASA · "
@@ -846,6 +862,41 @@ def pic_football(d, x, y, w, h):
                (bx + br - 3, by + 4)], fill=(20, 20, 20))
 
 
+def pic_beijing(d, x, y, w, h):
+    # Beijing: Forbidden City red wall + yellow roof, modern towers, red flag
+    _sky(d, x, y, w, h, (168, 205, 232), (232, 240, 246))
+    _sun(d, x + w * 0.12, y + h * 0.16, int(h * 0.09))
+    # modern towers behind
+    for fx, fw, fh, col in [(0.62, 0.09, 0.5, (110, 130, 155)),
+                            (0.72, 0.11, 0.62, (95, 115, 140)),
+                            (0.85, 0.09, 0.44, (120, 140, 160))]:
+        d.rectangle([x + w * fx, y + h - h * fh, x + w * (fx + fw),
+                     y + h], fill=col)
+        for wy in range(3):
+            d.rectangle([x + w * fx + 2, y + h - h * fh + 4 + wy * 6,
+                         x + w * (fx + fw) - 2,
+                         y + h - h * fh + 6 + wy * 6], fill=(210, 222, 235))
+    # Forbidden City: red wall + yellow double-eaved roof + gate
+    wx, wy = x + w * 0.06, y + h * 0.58
+    ww = w * 0.5
+    d.rectangle([wx, wy, wx + ww, y + h], fill=(165, 30, 30))
+    d.polygon([(wx - 3, wy), (wx + ww + 3, wy), (wx + ww / 2, wy - h * 0.1)],
+              fill=(220, 170, 40))
+    d.polygon([(wx + ww * 0.18, wy - h * 0.1),
+               (wx + ww * 0.82, wy - h * 0.1),
+               (wx + ww / 2, wy - h * 0.2)], fill=(230, 180, 50))
+    d.rectangle([wx + ww * 0.42, wy + h * 0.14, wx + ww * 0.58, y + h],
+                fill=(90, 60, 40))
+    d.ellipse([wx + ww * 0.47, wy + h * 0.2, wx + ww * 0.53, wy + h * 0.28],
+              fill=(220, 170, 40))
+    # red flag with yellow stars
+    _flagpole(d, x + w * 0.66, y + h * 0.2, h * 0.5,
+              [((198, 12, 48), 1.0)], w=int(w * 0.1))
+    fx = x + w * 0.68
+    fy = y + h * 0.22
+    d.ellipse([fx + 1, fy + 2, fx + 6, fy + 7], fill=(255, 215, 0))
+
+
 def pic_myanmar(d, x, y, w, h):
     _sky(d, x, y, w, h, (235, 205, 150), (245, 225, 190))
     _sun(d, x + w * 0.85, y + h * 0.2, int(h * 0.1), col=(255, 190, 90))
@@ -909,7 +960,7 @@ PICS = {"spain": pic_spain, "taiwan": pic_taiwan, "kyiv": pic_kyiv,
         "swiss": pic_swiss, "daviscup": pic_daviscup, "qatar": pic_qatar,
         "cricket": pic_cricket, "cygnus": pic_cygnus,
         "football": pic_football, "myanmar": pic_myanmar,
-        "spending": pic_spending}
+        "spending": pic_spending, "beijing": pic_beijing}
 
 # ---------------------------------------------------------------- map
 # Schematic continents on a 100x50 grid (x 0-100, y 0-50), scaled to box.
@@ -938,17 +989,17 @@ CONTINENTS = [
 
 # pin grid positions (story num -> (gx, gy) on the 100x50 grid)
 # European pins spread so the 16px circles do not overlap.
-# v4: pin 2 = Hormuz (new lead card), pin 3 = Beijing, pin 13 = Kyiv
-# (moved from big to medium); Lusail nudged to clear Hormuz.
+# v5: pin 3 = Taipei (new lead card), pin 12 = Kyiv (moved from 13),
+# pin 13 = Beijing (China demoted to medium card 13).
 PIN_POS = {1: (44, 13), 2: (66, 16), 3: (83, 10), 4: (89, 42), 5: (27, 32),
            6: (49, 8), 7: (53, 13), 8: (60, 22), 9: (95, 47),
-           10: (20, 16), 11: (42, 5), 12: (76, 22), 13: (58, 7)}
+           10: (20, 16), 11: (42, 5), 12: (58, 7), 13: (76, 8)}
 
 PIN_KEY = [
-    (1, "Madrid"), (2, "Hormuz"), (3, "Beijing"), (4, "Melbourne"),
+    (1, "Madrid"), (2, "Hormuz"), (3, "Taipei"), (4, "Melbourne"),
     (5, "Quito"), (6, "Bern"), (7, "Bologna"), (8, "Lusail"),
     (9, "Christchurch"), (10, "Cape Canaveral"), (11, "London"),
-    (12, "Moe Bye"), (13, "Kyiv"),
+    (12, "Kyiv"), (13, "Beijing"),
 ]
 
 
@@ -981,7 +1032,7 @@ def render():
     d.rectangle([0, 0, W, 28], fill=NAVY)
     d.text((MX, 7), "THE WORLD IN ONE DAY", font=F.sans_b(14),
            fill=(255, 255, 255))
-    mast_r = "48 STORIES · 12 REGIONS · ALL FROM SUNDAY 29 NOVEMBER 2026"
+    mast_r = "50 STORIES · 12 REGIONS · 13 DRAWN SCENES · ALL FROM SUNDAY 29 NOVEMBER 2026"
     d.text((W - MX - tw(F.sans_b(11), mast_r), 8), mast_r, font=F.sans_b(11),
            fill=(210, 215, 225))
 
@@ -990,7 +1041,7 @@ def render():
     tf = F.serif(50)
     d.text(((W - tw(tf, title)) / 2, 32), title, font=tf, fill=NAVY)
     sub = ("PP wins Spain vote; Vox kingmaker · Iran says two tankers hit "
-           "mines off Hormuz · China says reunification 'cannot be stopped'")
+           "mines off Hormuz · Final count: KMT keeps Taipei")
     sf = F.serif_i(15)
     sub_y = 90
     d.text(((W - tw(sf, sub)) / 2, sub_y), sub, font=sf, fill=RED)
@@ -1075,7 +1126,7 @@ def render():
     # headers
     hf = F.sans_b(12)
     d.text((map_x0, bot_y0), "WHERE IT HAPPENED", font=hf, fill=NAVY)
-    d.text((br_x0, bot_y0), "ALSO ON SUNDAY 29 NOVEMBER — 35 MORE STORIES",
+    d.text((br_x0, bot_y0), "ALSO ON SUNDAY 29 NOVEMBER — 37 MORE STORIES",
            font=hf, fill=NAVY)
     d.line([map_x0, bot_y0 + 16, map_x0 + map_w, bot_y0 + 16], fill=NAVY,
            width=2)
@@ -1088,9 +1139,9 @@ def render():
     # map key (3 lines, 8px)
     kf = F.sans(8)
     key_lines = [
-        "1 Madrid  2 Hormuz  3 Beijing  4 Melbourne  5 Quito",
+        "1 Madrid  2 Hormuz  3 Taipei  4 Melbourne  5 Quito",
         "6 Bern  7 Bologna  8 Lusail  9 Christchurch",
-        "10 Cape Canaveral  11 London  12 Moe Bye  13 Kyiv",
+        "10 Cape Canaveral  11 London  12 Kyiv  13 Beijing",
     ]
     ky = map_y0 + map_h + 4
     for line in key_lines:
@@ -1125,7 +1176,7 @@ def render():
     bf = F.sans(9)
     bf_b = F.sans_b(9)
     bf_i = F.sans_i(8)
-    col_bounds = [(0, 12), (12, 24), (24, 35)]
+    col_bounds = [(0, 13), (13, 25), (25, 37)]
     for col in range(3):
         cx0 = br_x0 + col * col_w
         by = bot_y0 + 22
@@ -1174,7 +1225,7 @@ def render():
 
     # ---- bottom bar -----------------------------------------------------------
     d.rectangle([0, 978, W, H], fill=NAVY)
-    bl = "48 STORIES · 12 REGIONS · SUNDAY 29 NOVEMBER 2026"
+    bl = "50 STORIES · 12 REGIONS · SUNDAY 29 NOVEMBER 2026"
     d.text((MX, 986), bl, font=F.sans_b(11), fill=(255, 255, 255))
     br = "All times UTC unless noted"
     d.text((W - MX - tw(F.sans(11), br), 986), br, font=F.sans(11),
@@ -1217,6 +1268,21 @@ def _card(d, x0, y0, w, h, st, big):
     for line in slines[:max_s]:
         d.text((tx, ty), line, font=sf, fill=(50, 50, 50))
         ty += 13 if big else 12
+    # optional stacked bar (seat graphic / YES-NO bar): 6px tall + 2px gap.
+    # Segments are (colour, fraction); the last segment fills to twd so
+    # rounding never leaves a gap.
+    if st.get("bar"):
+        bx = tx
+        segs = st["bar"]
+        for i, (col, frac) in enumerate(segs):
+            if i == len(segs) - 1:
+                seg_w = int(tx + twd - bx)
+            else:
+                seg_w = int(round(twd * frac))
+            if seg_w > 0:
+                d.rectangle([bx, ty, bx + seg_w, ty + 6], fill=col)
+            bx += seg_w
+        ty += 8
     # WHY IT MATTERS (big cards only, 1 line)
     if big:
         wf = F.sans_b(10)
