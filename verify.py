@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verify.py — checks for news-image-20261129 v5.
+"""verify.py — checks for news-image-20261129 v8.
 Prints PASS/FAIL per check; exit 0 only when all pass.
 Checks: story count 50, regions 12, size 1024x1024, masthead margins >=20,
 title->subtitle gap >=6px, no over-2-line text in cards, all 13 black stat
@@ -229,8 +229,9 @@ def main():
     # (the previous day's Kunar label); pin 2 must be Hormuz (the lead
     # card); v5: pin 3 = Taipei (new lead card), pin 12 = Kyiv (moved
     # from 13), pin 13 = Beijing (China demoted to medium card 13).
-    # Checks the PIN_KEY data, the rendered key-line strings, and that
-    # the wrong label is gone entirely.
+    # v8: pin 12 = Kyiv (Zelensky truce, was Kyiv strike), pin 13 =
+    # Kinshasa (Ebola, was Beijing). Checks the PIN_KEY data, the
+    # rendered key-line strings, and that the wrong label is gone entirely.
     src = open(os.path.join(HERE, "main.py")).read()
     pin1 = dict(M.PIN_KEY).get(1)
     pin2 = dict(M.PIN_KEY).get(2)
@@ -244,12 +245,13 @@ def main():
           "PIN_KEY[1]=%s, '1 Madrid' in src=%s, 'Asadabad' in src=%s"
           % (pin1, "1 Madrid" in src, "Asadabad" in src))
     check("map key pin 3 = Taipei, pin 9 = Tel Aviv, pin 11 = Riyadh, "
-          "pin 12 = Kyiv, pin 13 = Beijing",
+          "pin 12 = Kyiv, pin 13 = Kinshasa",
           pin2 == "Hormuz" and pin3 == "Taipei" and pin12 == "Kyiv"
-          and pin13 == "Beijing" and pin9 == "Tel Aviv"
+          and pin13 == "Kinshasa" and pin9 == "Tel Aviv"
           and pin11 == "Riyadh" and "2 Hormuz" in src
           and "3 Taipei" in src and "12 Kyiv" in src
-          and "13 Beijing" in src and "9 Tel Aviv" in src
+          and "13 Kinshasa" in src and "13 Beijing" not in src
+          and "9 Tel Aviv" in src
           and "11 Riyadh" in src,
           "PIN_KEY[2]=%s PIN_KEY[3]=%s PIN_KEY[9]=%s PIN_KEY[11]=%s "
           "PIN_KEY[12]=%s PIN_KEY[13]=%s"

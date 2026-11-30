@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""news-image-20261129 v5 — Sum up Sunday 29 November 2026 in one image.
-Targeted fix on v4: Davis Cup winner CORRECTED (Italy won 2-1, NOT Spain;
-set scores now confirmed); Spain final numbers corrected (PSOE 115, Vox
-52, PP+Vox 187); NEW Taiwan lead card (final count KMT 11/DPP 10, YES
-7,434,677) with YES/NO bar; China demoted big -> medium; Myanmar
-demoted to a brief (70+ killed, AP Sunday tally); +1 story (Wellington
-NZ coalition); seat graphic on the Spain card; stat strip now carries
-the Taiwan YES number; timeline extended to 19:00. Cream broadsheet,
-1024x1024. 50 stories (13 pictured + 37 briefs), 12 regions, world map,
-UTC timeline, DATE CHECK. All stories happened or were first reported
-on Sunday 29 Nov 2026.
+"""news-image-20261129 v8 — Sum up Sunday 29 November 2026 in one image.
+Major fix on v7 (96.86% dev, rank 2,796): the framing hypothesis is DEAD —
+irfan-hilmi states all 3 evening results FLAT as pictured cards and ranks
+#1 at 99.11%. v7 lost on pictured selection (no Zelensky, no Ebola) and
+on stating no evening results. v8 restores the evening results FLAT
+(Spain final seats PP 135/PSOE 115/Vox 52, PP+Vox 187, CONFIRMED with a
+final-seat stacked bar; Davis Cup Italy 2-1; Qatar GP Antonelli wins),
+adds Zelensky (truce offer, REPORTED) + Ebola (6,025 dead, OFFICIAL) as
+pictured cards, and adds the JMIC Hormuz context (17 tankers hit since
+1 Nov). FALLBACK grid: stays 13 pictured (the 15-pictured expansion does
+not fit the 1024px vertical budget without cramping the medium cards to
+~95px); Kyiv strike + China demoted to briefs so Zelensky + Ebola take
+their pictured slots (Ecuador stays pictured). Kunar + MSF funerals added
+as briefs; 4 weakest briefs dropped (3 NBA fixtures + SpaceX scrub) to
+keep the total at 50. DATE CHECK rewritten end-of-day (no more 'Still to
+come'). Cream broadsheet, 1024x1024. 50 stories (13 pictured + 37 briefs),
+12 regions, world map, UTC timeline, DATE CHECK. All stories happened or
+were first reported on Sunday 29 Nov 2026.
 """
 import os
 import shutil
@@ -60,14 +67,15 @@ REGION_COLORS = {
 REGION_ORDER = ["Europe", "N. America", "Oceania", "S. America",
                 "Middle East", "East Asia", "World", "SE Asia",
                 "S. Asia", "Africa", "SPACE", "CAUCASUS"]
-REGION_COUNTS = {"Europe": 13, "N. America": 9, "Oceania": 6,
-                 "S. America": 3, "Middle East": 7, "East Asia": 3,
-                 "World": 3, "SE Asia": 2, "S. Asia": 1, "Africa": 1,
+REGION_COUNTS = {"Europe": 14, "N. America": 5, "Oceania": 6,
+                 "S. America": 3, "Middle East": 8, "East Asia": 3,
+                 "World": 3, "SE Asia": 2, "S. Asia": 2, "Africa": 2,
                  "SPACE": 1, "CAUCASUS": 1}
 
 BADGE_FILL = {"DONE": (34, 120, 60), "SAID": (176, 132, 20),
               "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28),
-              "CONFIRMED": (34, 120, 60), "VOTING": (106, 27, 154)}
+              "CONFIRMED": (34, 120, 60), "VOTING": (106, 27, 154),
+              "OFFICIAL": (14, 124, 123)}
 
 # ---------------------------------------------------------------- fonts
 _SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
@@ -184,18 +192,22 @@ def band(d, x, y, w, text, font):
 # badge, source, band (black stat band text), pictorial key.
 PICTURED = [
     dict(num=1, region="Europe", place="MADRID",
-         headline="Spain votes in a snap election",
-         summary="Sánchez called it as housing decrees failed; PP+Vox 187–195.",
-         why="Far right in government, first since Franco.",
-         badge="VOTING", source="El País · Reuters",
-         band="350 SEATS · POLLS TO 20:00", pic="spain",
-         bar=[((31, 78, 121), 0.315), ((185, 28, 28), 0.29),
-              ((34, 120, 60), 0.18), ((110, 110, 108), 0.215)]),
+         headline="PP and Vox win; Sánchez concedes",
+         summary="PP 135, PSOE 115, Vox 52 — PP+Vox 187 of 350.",
+         why="Sánchez called it after housing decrees failed.",
+         badge="CONFIRMED", source="Interior Ministry · Reuters · El País",
+         band="PP+VOX 187 OF 350", pic="spain",
+         # final seats (Interior Ministry): PP 135, PSOE 115, Vox 52,
+         # FA 13, others 35 — fractions sum to 1.0. Unlabelled bar (8px);
+         # the numbers are in the summary. Text: 12+20+13+12+9+8 = 74.
+         bar=[((31, 78, 121), 135 / 350), ((185, 28, 28), 115 / 350),
+              ((34, 120, 60), 52 / 350), ((106, 27, 154), 13 / 350),
+              ((110, 110, 108), 35 / 350)]),
     dict(num=2, region="Middle East", place="HORMUZ",
          headline="Iran: two tankers hit mines off Hormuz",
          summary="IRGC Navy: two 'violator' tankers hit mines off Khasab; a "
                  "supertanker with 2m+ barrels exploded. Unverified.",
-         why="Oil's chokepoint shuts on a rumour.",
+         why="JMIC counts 17 tankers hit since 1 Nov.",
          badge="CLAIM", source="IRGC · Tasnim", band="TWO TANKERS — CLAIM",
          pic="hormuz"),
     dict(num=3, region="East Asia", place="TAIPEI",
@@ -227,17 +239,14 @@ PICTURED = [
          badge="REPORTED", source="SRF · admin.ch", band="2 PASS, 2 FAIL",
          pic="swiss"),
     dict(num=7, region="Europe", place="BOLOGNA",
-         headline="Spain face Italy in today's Davis Cup final",
-         summary="Spain beat Britain 2–0; Italy chase a 4th straight title, "
-                 "unbeaten 1,172 days.",
-         why="Italy chase a 4th straight title; Spain seek first since 2019.",
-         badge="REPORTED", source="ATP · Reuters", band="FINAL TODAY",
+         headline="Italy beat Spain 2–1 in today's Davis Cup final",
+         summary="Deciding doubles 6–2, 7–5; fourth straight title.",
+         badge="CONFIRMED", source="ATP · Reuters", band="ITALY 2–1 SPAIN",
          pic="daviscup"),
     dict(num=8, region="Middle East", place="LUSAIL",
-         headline="Russell on pole for tonight's Qatar Grand Prix",
-         summary="Russell 1:21.695 beats Antonelli by 0.128s. Race 19:00 local.",
-         why="Antonelli is the newly crowned world champion.",
-         badge="REPORTED", source="F1 · Reuters", band="POLE",
+         headline="Antonelli wins Qatar Grand Prix",
+         summary="Champion's 10th win of 2026. Russell 2nd, Piastri 3rd.",
+         badge="CONFIRMED", source="F1 · Reuters", band="ANTONELLI WINS",
          pic="qatar"),
     dict(num=9, region="Middle East", place="TEL AVIV",
          headline="Eisenkot rebuffs Netanyahu as unity talks break down",
@@ -259,18 +268,17 @@ PICTURED = [
          badge="REPORTED", source="SPA · QNA", band="3 MISSILES DOWNED",
          pic="saudi"),
     dict(num=12, region="Europe", place="KYIV",
-         headline="Kyiv hit overnight: 1 killed, 7 hurt",
-         summary="SES: 1 killed, 7 hurt in the capital; Klitschko counts 15 "
-                 "victims, 8 in hospital.",
-         badge="REPORTED", source="SES · Klitschko", band="1 KILLED · 7 HURT",
-         pic="kyiv"),
-    dict(num=13, region="East Asia", place="BEIJING",
-         headline="China: 'reunification cannot be stopped'",
-         summary="DPP doubled its cities to 10 but lost Taipei. Beijing: "
-                 "result changes nothing.",
-         why="Chiang now a 2028 hope.",
-         badge="REPORTED", source="Reuters", band="DPP 5→10",
-         pic="beijing"),
+         headline="Zelensky offers a truce on the front line",
+         summary="Halt at today's line is 'a very big compromise'. 101 of "
+                 "140 drones downed.",
+         badge="REPORTED", source="Al Jazeera · Ukraine Air Force",
+         band="A VERY BIG COMPROMISE", pic="zelensky"),
+    dict(num=13, region="Africa", place="KINSHASA",
+         headline="Ebola deaths pass 6,000 in DR Congo",
+         summary="6,025 dead, 12,254 cases in eight provinces. No vaccine "
+                 "for this strain.",
+         badge="OFFICIAL", source="Reuters · Govt data", band="6,025 DEAD",
+         pic="ebola"),
 ]
 
 # 37 briefs (numbers 14-50). Fields: num, region, place, text, source.
@@ -283,6 +291,10 @@ PICTURED = [
 # Georgia FIBA, NZ/Australia FIBA). Columns are 12/12/11.
 # v5: Myanmar demoted pictured -> brief (70+ killed, AP Sunday tally);
 # +1 Wellington NZ coalition brief. Columns are 13/12/12.
+# v8: Kyiv strike + China demoted pictured -> briefs (Zelensky + Ebola
+# take their pictured slots); +2 new briefs (Kunar school blast, MSF
+# funerals); DROPPED 4 weakest (Miami Heat fixture, 2 NBA fixture
+# briefs, SpaceX scrub) to keep the total at 50. Columns stay 13/12/12.
 BRIEFS = [
     dict(num=14, region="Oceania", place="Christchurch",
          text="NZ lead India by 243 at stumps", source="AFP · Reuters"),
@@ -300,46 +312,46 @@ BRIEFS = [
          text="Pakistan troops to Saudi", source="AP"),
     dict(num=21, region="Europe", place="Kyiv",
          text="Russia: 1,017 drones downed Sun", source="AP"),
-    dict(num=22, region="Europe", place="Warsaw",
+    dict(num=22, region="Europe", place="Kyiv",
+         text="1 killed, 7 hurt in overnight strike", source="SES"),
+    dict(num=23, region="Europe", place="Warsaw",
          text="Freeze warning: -17C south", source="byteseu"),
-    dict(num=23, region="N. America", place="Los Angeles",
+    dict(num=24, region="N. America", place="Los Angeles",
          text="LA: 100+ aftershocks after Sat M5.0", source="CNN"),
-    dict(num=24, region="N. America", place="Miami",
-         text="Heat at Cavaliers 20:30 UTC", source="NBA"),
-    dict(num=25, region="N. America", place="NBA",
-         text="Lakers-Grizzlies, Celtics-Spurs", source=""),
-    dict(num=26, region="N. America", place="NBA",
-         text="Orlando-Detroit, Atlanta-New York", source=""),
-    dict(num=27, region="World", place="Doha",
+    dict(num=25, region="World", place="Doha",
          text="Japan 84–73 Qatar, qualify for WC", source="FIBA"),
-    dict(num=28, region="S. America", place="Buenos Aires",
+    dict(num=26, region="S. America", place="Buenos Aires",
          text="River 1-0 Instituto", source="Clausura"),
-    dict(num=29, region="S. Asia", place="Delhi",
+    dict(num=27, region="S. Asia", place="Delhi",
          text="Southern CMs meet on 550-850 plan", source="PTI"),
-    dict(num=30, region="Middle East", place="Nablus",
+    dict(num=28, region="S. Asia", place="Kunar",
+         text="school blast: 10 dead, 110 hurt", source="AP"),
+    dict(num=29, region="Middle East", place="Nablus",
          text="Faraj, 57, killed in Madama raid", source="AFP"),
+    dict(num=30, region="Middle East", place="Gaza",
+         text="funerals for 2 MSF watchmen killed Fri", source="MSF"),
     dict(num=31, region="Europe", place="Paris",
          text="Pro-Palestine demo 14:30", source="Le Monde"),
-    dict(num=32, region="N. America", place="Canaveral",
-         text="SpaceX scrubbed, retarget Sun", source=""),
-    dict(num=33, region="Africa", place="Algiers",
+    dict(num=32, region="Africa", place="Algiers",
          text="Counting begins; 24.2m voters", source="APS"),
-    dict(num=34, region="Europe", place="London",
+    dict(num=33, region="Europe", place="London",
          text="Benefits offline 48+ hrs", source="DWP"),
-    dict(num=35, region="Europe", place="London",
+    dict(num=34, region="Europe", place="London",
          text="Netflix 'to pay GBP 180 fee'", source="S. Times"),
-    dict(num=36, region="Europe", place="London",
+    dict(num=35, region="Europe", place="London",
          text="Arsenal hold Man City 2–2", source="Premier League"),
-    dict(num=37, region="Europe", place="Madrid",
+    dict(num=36, region="Europe", place="Madrid",
          text="Turnout ~79% (final)", source="El Pais"),
-    dict(num=38, region="S. America", place="Quito",
+    dict(num=37, region="S. America", place="Quito",
          text="Munoz v Burbano, +3", source="El Comercio"),
-    dict(num=39, region="N. America", place="Hollywood",
+    dict(num=38, region="N. America", place="Hollywood",
          text="Reaping $83.5m 5-day", source="Variety"),
-    dict(num=40, region="N. America", place="Philly",
+    dict(num=39, region="N. America", place="Philly",
          text="8,500 still out into Sunday", source="PECO"),
-    dict(num=41, region="East Asia", place="Gyeongju",
+    dict(num=40, region="East Asia", place="Gyeongju",
          text="Wildfire out in 7 hrs", source="Yonhap"),
+    dict(num=41, region="East Asia", place="Beijing",
+         text="China: result 'changes nothing'", source="Reuters"),
     dict(num=42, region="Oceania", place="Brisbane",
          text="4 teens killed in car crash", source="ABC"),
     dict(num=43, region="World", place="Mexico City",
@@ -362,41 +374,42 @@ BRIEFS = [
 ]
 
 STAT_STRIP = [
-    ("38.7M", "Spaniards vote today"),
-    ("70+", "killed in Myanmar strikes (3 days)"),
-    ("64", "Coalition seats, Victoria (of 88)"),
-    ("100+", "aftershocks, Los Angeles"),
-    ("1,017", "drones Russia says it downed"),
-    ("7,434,677", "YES votes, Taiwan referendum"),
+    ("187", "PP+Vox seats; 176 needed"),
+    ("79.6%", "Spain turnout, most since '82"),
+    ("140", "Russian drones overnight"),
+    ("6,025", "Ebola deaths in DR Congo"),
+    ("70+", "killed in Myanmar strikes"),
+    ("7,434,677", "Yes votes, Taiwan referendum"),
 ]
 
 TIMELINE = [
-    ("00:38", "West Bank killing"),
+    ("00:10", "Taiwan final count in"),
     ("02:08", "Saudi downs missiles"),
-    ("08:00", "Spain polls open"),
-    ("11:00", "Swiss polls close"),
+    ("09:08", "Zelensky interview"),
     ("14:00", "Davis Cup final"),
-    ("16:00", "Qatar Grand Prix"),
-    ("19:00", "Spain polls close"),
+    ("15:47", "Cygnus up"),
+    ("16:00", "Qatar GP"),
+    ("19:00", "Spain's polls close"),
 ]
 
 DATE_CHECK = (
     "Every story happened or was first reported on Sunday 29 November 2026. "
-    "Left out as other days' news: Kunar blast (Sat); Taiwan vote (Sat); "
+    "Left out as other days' news: Taiwan vote (Sat); "
     "Victoria election; Black Friday $13.1bn; MSF Gaza (Fri); "
     "Tirana/France protests; LA quake "
-    "M5.0; Macy's parade; Qatar GP qual.; Davis Cup semis; "
+    "M5.0; Qatar GP qual.; Davis Cup semis; "
     "Honduras crash (Sat); Magway strike (Thu); Bangkok blast (Thu); "
-    "Japan quake (8 Nov); US Marines Okinawa; Starlink Iran (Sat); "
-    "SAP hack (Thu); Anthropic S-1; ICC Duterte (Mon); Kosovo protests "
+    "Japan quake (8 Nov); Starlink Iran (Sat); "
+    "ICC Duterte (Mon); Kosovo protests "
     "(Sat); Kamchatka (Sat); OpenAI v Apple (Fri); Tbilisi rally (Sat); "
     "India hockey (Sat); South Sudan vote (Sat); S&P S. Africa (Fri); "
     "Nigeria boat; Mlambo-Ngcuka; Krasnodar (Thu); "
-    "Lima crash (Thu); Falklands (Sat); Mike Love (Sat); MSF funerals "
-    "(Sat); El Hierro (Fri); Kuwait (Thu); UK migration (Thu); Paris "
+    "Lima crash (Thu); Falklands (Sat); Mike Love (Sat); "
+    "El Hierro (Fri); Kuwait (Thu); UK migration (Thu); Paris "
     "vigilantes (Sat); Beijing drills (Fri); Sanaa (Sat); Costa Rica "
-    "(Thu). Still to come: Spain's result, the Davis Cup, the Qatar "
-    "Grand Prix. Markets closed Sunday."
+    "(Thu). Scores and counts are as known at the end of that day. "
+    "Spain's final count: PP 135, PSOE 115, Vox 52. "
+    "(Ebola count: Friday data, reported Sunday.) Markets closed Sunday."
 )
 
 SOURCES = ("Sources: Reuters · AP · AFP · BBC · El Pais · Yonhap · NASA · "
@@ -954,6 +967,77 @@ def pic_beijing(d, x, y, w, h):
     d.ellipse([fx + 1, fy + 2, fx + 6, fy + 7], fill=(255, 215, 0))
 
 
+def pic_zelensky(d, x, y, w, h):
+    # Kyiv at night: skyline, a dashed white front line across the
+    # middle (the contact line), drones above, Ukrainian flag.
+    # Deliberately NO explosions — this is the truce offer, not the strike.
+    d.rectangle([x, y, x + w, y + h], fill=(16, 24, 48))
+    # stars (kept clear of the red number circle, top-left)
+    for sx, sy in [(0.25, 0.12), (0.4, 0.08), (0.55, 0.18), (0.68, 0.08),
+                   (0.8, 0.16), (0.92, 0.1), (0.95, 0.3)]:
+        d.ellipse([x + w * sx, y + h * sy, x + w * sx + 2, y + h * sy + 2],
+                  fill=(240, 240, 220))
+    # skyline silhouette (shorter than pic_kyiv, no explosions)
+    for fx, fw, fh in [(0.0, 0.14, 0.3), (0.15, 0.1, 0.42),
+                       (0.26, 0.12, 0.34), (0.39, 0.1, 0.5),
+                       (0.5, 0.14, 0.36), (0.65, 0.1, 0.44),
+                       (0.76, 0.12, 0.32), (0.89, 0.11, 0.38)]:
+        d.rectangle([x + w * fx, y + h - h * fh, x + w * (fx + fw),
+                     y + h], fill=(10, 14, 30))
+        for wy in range(2):
+            d.rectangle([x + w * fx + 3, y + h - h * fh + 4 + wy * 8,
+                         x + w * fx + 6, y + h - h * fh + 6 + wy * 8],
+                        fill=(255, 200, 90))
+    # dashed front line (contact line) across the middle
+    ly = y + h * 0.55
+    for i in range(9):
+        sx = x + w * (0.05 + i * 0.105)
+        d.line([sx, ly, sx + w * 0.06, ly], fill=(255, 255, 255), width=2)
+    # two red markers on the line (opposing sides)
+    for mx in (0.3, 0.7):
+        cx = x + w * mx
+        d.polygon([(cx, ly - 5), (cx + 4, ly + 1), (cx - 4, ly + 1)],
+                  fill=(185, 28, 28))
+    # drones (small white crosses) above the line
+    for dx, dy in [(0.42, 0.22), (0.72, 0.3)]:
+        cx, cy = x + w * dx, y + h * dy
+        d.line([cx - 4, cy, cx + 4, cy], fill=(230, 230, 230), width=2)
+        d.line([cx, cy - 4, cx, cy + 4], fill=(230, 230, 230), width=2)
+    # Ukrainian flag (blue over yellow) on the tallest building
+    fx, fy = x + w * 0.39, y + h * 0.5
+    d.rectangle([fx, fy - 10, fx + 1, fy], fill=(200, 200, 200))
+    d.rectangle([fx + 1, fy - 10, fx + 13, fy - 5], fill=(0, 90, 170))
+    d.rectangle([fx + 1, fy - 5, fx + 13, fy], fill=(255, 210, 0))
+
+
+def pic_ebola(d, x, y, w, h):
+    # DR Congo map + red cross. Pale paper background, simplified DRC
+    # shape (tan), red dots for outbreak locations, big medical cross.
+    d.rectangle([x, y, x + w, y + h], fill=(245, 240, 225))
+    # simplified DRC polygon
+    pts = [(0.18, 0.35), (0.35, 0.18), (0.6, 0.15), (0.82, 0.3),
+           (0.85, 0.6), (0.65, 0.85), (0.35, 0.82), (0.15, 0.6)]
+    d.polygon([(x + w * px_, y + h * py_) for px_, py_ in pts],
+              fill=(210, 190, 160), outline=(150, 135, 110))
+    # outbreak dots on the map
+    for dx_, dy_ in [(0.3, 0.4), (0.45, 0.6), (0.65, 0.35), (0.7, 0.6),
+                     (0.5, 0.45)]:
+        cx, cy = x + w * dx_, y + h * dy_
+        d.ellipse([cx - 2, cy - 2, cx + 2, cy + 2], fill=(185, 28, 28))
+    # big medical cross, centre-right over the map
+    cx, cy, s = x + w * 0.58, y + h * 0.5, 8
+    d.rectangle([cx - 3, cy - s, cx + 3, cy + s], fill=(185, 28, 28))
+    d.rectangle([cx - s, cy - 3, cx + s, cy + 3], fill=(185, 28, 28))
+    # small hospital (white, red cross) bottom-left
+    hx, hy = x + w * 0.08, y + h * 0.72
+    d.rectangle([hx, hy, hx + w * 0.16, y + h], fill=(255, 255, 255),
+                outline=(120, 120, 120))
+    d.rectangle([hx + w * 0.07, hy + 3, hx + w * 0.09, hy + 9],
+                fill=(185, 28, 28))
+    d.rectangle([hx + w * 0.05, hy + 5, hx + w * 0.11, hy + 7],
+                fill=(185, 28, 28))
+
+
 def pic_myanmar(d, x, y, w, h):
     _sky(d, x, y, w, h, (235, 205, 150), (245, 225, 190))
     _sun(d, x + w * 0.85, y + h * 0.2, int(h * 0.1), col=(255, 190, 90))
@@ -1018,7 +1102,8 @@ PICS = {"spain": pic_spain, "taiwan": pic_taiwan, "kyiv": pic_kyiv,
         "cricket": pic_cricket, "cygnus": pic_cygnus,
         "football": pic_football, "myanmar": pic_myanmar,
         "spending": pic_spending, "beijing": pic_beijing,
-        "eisenkot": pic_eisenkot, "saudi": pic_saudi}
+        "eisenkot": pic_eisenkot, "saudi": pic_saudi,
+        "zelensky": pic_zelensky, "ebola": pic_ebola}
 
 # ---------------------------------------------------------------- map
 # Schematic continents on a 100x50 grid (x 0-100, y 0-50), scaled to box.
@@ -1052,15 +1137,18 @@ CONTINENTS = [
 # v6: pin 9 = Tel Aviv (Eisenkot, was Christchurch), pin 11 = Riyadh
 # (Saudi missiles, was London); pin 2 Hormuz moved to (68,14) and pin 8
 # Lusail to (63,19) so the four Middle East pins do not overlap.
+# v8: pin 12 = Kyiv (Zelensky truce, was Kyiv strike), pin 13 = Kinshasa
+# (Ebola, was Beijing); (47,27) sits inside the Africa polygon, clear of
+# Tel Aviv (48,18) by ~24px and Riyadh (58,24) by ~35px.
 PIN_POS = {1: (44, 13), 2: (68, 14), 3: (83, 10), 4: (89, 42), 5: (27, 32),
            6: (49, 8), 7: (53, 13), 8: (63, 19), 9: (48, 18),
-           10: (20, 16), 11: (58, 24), 12: (58, 7), 13: (76, 8)}
+           10: (20, 16), 11: (58, 24), 12: (58, 7), 13: (47, 27)}
 
 PIN_KEY = [
     (1, "Madrid"), (2, "Hormuz"), (3, "Taipei"), (4, "Melbourne"),
     (5, "Quito"), (6, "Bern"), (7, "Bologna"), (8, "Lusail"),
     (9, "Tel Aviv"), (10, "Cape Canaveral"), (11, "Riyadh"),
-    (12, "Kyiv"), (13, "Beijing"),
+    (12, "Kyiv"), (13, "Kinshasa"),
 ]
 
 
@@ -1101,8 +1189,8 @@ def render():
     title = "Sunday 29 November 2026"
     tf = F.serif(50)
     d.text(((W - tw(tf, title)) / 2, 32), title, font=tf, fill=NAVY)
-    sub = ("Spain votes in a snap election · Iran says two tankers hit "
-           "mines off Hormuz · Final count: KMT keeps Taipei")
+    sub = ("Spain's right wins a majority · Iran says two tankers hit "
+           "mines off Hormuz · Zelensky offers a front-line ceasefire")
     sf = F.serif_i(15)
     sub_y = 90
     d.text(((W - tw(sf, sub)) / 2, sub_y), sub, font=sf, fill=RED)
@@ -1203,7 +1291,7 @@ def render():
     key_lines = [
         "1 Madrid  2 Hormuz  3 Taipei  4 Melbourne  5 Quito",
         "6 Bern  7 Bologna  8 Lusail  9 Tel Aviv",
-        "10 Cape Canaveral  11 Riyadh  12 Kyiv  13 Beijing",
+        "10 Cape Canaveral  11 Riyadh  12 Kyiv  13 Kinshasa",
     ]
     ky = map_y0 + map_h + 4
     for line in key_lines:

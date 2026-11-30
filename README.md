@@ -13,26 +13,29 @@ competition.
 **50 stories · 12 regions · 13 drawn scenes · all from Sunday 29 November 2026.**
 
 - 3 big lead cards + 10 medium cards, each with a detailed flat pictorial,
-  a black stat band, headline, summary, status badge (VOTING / REPORTED /
-  CLAIM / CONFIRMED) and source line.
+  a black stat band, headline, summary, status badge (REPORTED /
+  CLAIM / CONFIRMED / OFFICIAL) and source line.
 - A 6-number stat strip, a colour-coded 12-region bar, a UTC timeline,
   a world map with 13 numbered pins + key + HOW SURE legend, and a
   37-story briefs list.
 - A red-bordered DATE CHECK: every story happened or was first reported
   on Sunday 29 November 2026; other days' news is listed as left out.
 
-Biggest stories: Spain votes in a snap election — Sánchez called it as
-housing decrees failed (polls: PP+Vox 187–195); Iran says two tankers
-hit mines off Hormuz; final count: KMT keeps Taipei (KMT 11, DPP 10;
-DPP flips Taichung; YES 7,434,677 · NO 4,557,768); Davis Cup final
-today; Russell on pole in Qatar.
+Biggest stories: PP and Vox win a majority — Sánchez concedes (PP 135,
+PSOE 115, Vox 52; PP+Vox 187 of 350); Iran says two tankers hit mines
+off Hormuz (JMIC: 17 tankers hit since 1 Nov); Zelensky offers a
+front-line truce; Ebola deaths pass 6,000 in DR Congo (6,025 dead);
+final count: KMT keeps Taipei (KMT 11, DPP 10; DPP flips Taichung;
+YES 7,434,677 · NO 4,557,768); Italy beat Spain 2–1 in the Davis Cup
+final; Antonelli wins the Qatar Grand Prix.
 
 ## How it is made
 
 `main.py` draws the whole image with Pillow — no external assets. Every
 pictorial is drawn in code (parliament, tanker + mine, Taipei 101,
-Forbidden City, Melbourne, Quito, Alps, tennis court, F1 car, cricket
-pitch, Cygnus rocket, stadium, Kyiv night skyline).
+Melbourne, Quito, Alps, tennis court, F1 car, Cygnus rocket, Eisenkot
+negotiation table, Saudi missile intercept, Kyiv front line + drones,
+DR Congo map + red cross).
 
 `verify.py` checks the result: story count 50, regions 12, size
 1024×1024, masthead margins ≥ 20 px, title→subtitle gap ≥ 6 px, no
