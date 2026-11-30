@@ -67,7 +67,7 @@ REGION_COUNTS = {"Europe": 13, "N. America": 9, "Oceania": 6,
 
 BADGE_FILL = {"DONE": (34, 120, 60), "SAID": (176, 132, 20),
               "REPORTED": (30, 80, 140), "CLAIM": (185, 28, 28),
-              "CONFIRMED": (34, 120, 60)}
+              "CONFIRMED": (34, 120, 60), "VOTING": (106, 27, 154)}
 
 # ---------------------------------------------------------------- fonts
 _SERIF = "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf"
@@ -184,14 +184,13 @@ def band(d, x, y, w, text, font):
 # badge, source, band (black stat band text), pictorial key.
 PICTURED = [
     dict(num=1, region="Europe", place="MADRID",
-         headline="PP wins Spain vote; Vox kingmaker",
-         summary="PP 135, PSOE 115, Vox 52, FA 13. Above the 176 majority.",
-         why="Feijóo not yet PM — no coalition yet.",
-         badge="REPORTED", source="Interior Ministry · Reuters",
-         band="PP+VOX 187", pic="spain",
-         bar=[((31, 78, 121), 135 / 350), ((185, 28, 28), 115 / 350),
-              ((34, 120, 60), 52 / 350), ((106, 27, 154), 13 / 350),
-              ((110, 110, 108), 35 / 350)]),
+         headline="Spain votes in a snap election",
+         summary="38.7m choose 350 seats; polls put PP+Vox at 187–195.",
+         why="Far right in government, first since Franco.",
+         badge="VOTING", source="El País · Reuters",
+         band="350 SEATS · POLLS TO 20:00", pic="spain",
+         bar=[((31, 78, 121), 0.315), ((185, 28, 28), 0.29),
+              ((34, 120, 60), 0.18), ((110, 110, 108), 0.215)]),
     dict(num=2, region="Middle East", place="HORMUZ",
          headline="Iran: two tankers hit mines off Hormuz",
          summary="IRGC Navy: two 'violator' tankers hit mines off Khasab; a "
@@ -201,7 +200,7 @@ PICTURED = [
          pic="hormuz"),
     dict(num=3, region="East Asia", place="TAIPEI",
          headline="Final count: KMT keeps Taipei",
-         summary="KMT 11, DPP 10, 1 ind. Chiang holds Taipei (53.7%).",
+         summary="Chiang holds Taipei, 781,312 votes (53.7%). Turnout 62.79%.",
          why="Nuclear-free homeland ends.",
          badge="CONFIRMED", source="CEC Final Tally · Taipei Times",
          band="KMT 11 · DPP 10", pic="taiwan",
@@ -227,38 +226,37 @@ PICTURED = [
          badge="REPORTED", source="SRF · admin.ch", band="2 PASS, 2 FAIL",
          pic="swiss"),
     dict(num=7, region="Europe", place="BOLOGNA",
-         headline="Italy win Davis Cup 2–1",
-         summary="Musetti d. Jodar 6-7(4), 6-2, 6-1; Alcaraz d. Cobolli "
-                 "6-2, 7-6(4); doubles 6-2, 7-5.",
-         why="Italy's 4th straight title; Spain denied a 7th.",
-         badge="REPORTED", source="ATP · Reuters", band="ITALY 2–1",
+         headline="Spain face Italy in today's Davis Cup final",
+         summary="Spain beat Britain 2–0; Italy chase a 4th straight title, "
+                 "unbeaten 1,172 days.",
+         why="Italy chase a 4th straight title; Spain seek first since 2019.",
+         badge="REPORTED", source="ATP · Reuters", band="FINAL TODAY",
          pic="daviscup"),
     dict(num=8, region="Middle East", place="LUSAIL",
-         headline="Antonelli wins Qatar GP",
-         summary="Antonelli wins; Russell +31.476, Piastri +33.017. "
-                 "Verstappen 4th, Norris 5th.",
+         headline="Russell on pole for tonight's Qatar Grand Prix",
+         summary="Russell 1:21.695 beats Antonelli by 0.128s. Race 19:00 local.",
          why="Antonelli is the newly crowned world champion.",
-         badge="REPORTED", source="F1 · Reuters", band="ANTONELLI WINS",
+         badge="REPORTED", source="F1 · Reuters", band="POLE",
          pic="qatar"),
-    dict(num=9, region="Oceania", place="CHRISTCHURCH",
-         headline="NZ lead India by 243 at stumps",
-         summary="NZ 356 & 133/3 (Conway 51, Ravindra 46*); India 246 "
-                 "(Jurel 88).",
-         why="Jurel's 88 saved India from the follow-on.",
-         badge="REPORTED", source="AFP · Reuters", band="NZ LEAD 243",
-         pic="cricket"),
+    dict(num=9, region="Middle East", place="TEL AVIV",
+         headline="Eisenkot rebuffs Netanyahu as unity talks break down",
+         summary="No deal, no follow-up. Eisenkot's mandate runs to 6 Dec.",
+         why="Without unity, Eisenkot must build a 61-seat majority from rival blocs.",
+         badge="REPORTED", source="Reuters · The Times",
+         band="TALKS BREAK DOWN", pic="eisenkot"),
     dict(num=10, region="SPACE", place="CAPE CANAVERAL",
          headline="Cygnus cargo ship launched to ISS",
          summary="15:47 UTC, Falcon 9 B1096. 25th Cygnus, ~5,000 kg; "
                  "S.S. Jim Lovell.",
          badge="REPORTED", source="NASA · Spaceflight Now", band="25TH FLIGHT",
          pic="cygnus"),
-    dict(num=11, region="Europe", place="LONDON",
-         headline="Arsenal hold Man City 2–2",
-         summary="Haaland 34', Havertz 40', Fernández 48', Timber 83'. "
-                 "Merseyside derby 1–1.",
-         badge="REPORTED", source="Premier League", band="2–2",
-         pic="football"),
+    dict(num=11, region="Middle East", place="RIYADH",
+         headline="Saudi defences stop three Houthi missiles",
+         summary="Three missiles downed early Sunday — one over Riyadh, two "
+                 "over the east.",
+         why="Riyadh and the oil east under fire on the same morning.",
+         badge="REPORTED", source="SPA · QNA", band="3 MISSILES DOWNED",
+         pic="saudi"),
     dict(num=12, region="Europe", place="KYIV",
          headline="Kyiv hit overnight: 1 killed, 7 hurt",
          summary="SES: 1 killed, 7 hurt in the capital; Klitschko counts 15 "
@@ -267,8 +265,8 @@ PICTURED = [
          pic="kyiv"),
     dict(num=13, region="East Asia", place="BEIJING",
          headline="China: 'reunification cannot be stopped'",
-         summary="DPP doubled its cities to 10 but lost Taipei. Beijing "
-                 "won't talk to Lai.",
+         summary="DPP doubled its cities to 10 but lost Taipei. Beijing: "
+                 "result changes nothing.",
          why="Chiang now a 2028 hope.",
          badge="REPORTED", source="Reuters", band="DPP 5→10",
          pic="beijing"),
@@ -285,8 +283,8 @@ PICTURED = [
 # v5: Myanmar demoted pictured -> brief (70+ killed, AP Sunday tally);
 # +1 Wellington NZ coalition brief. Columns are 13/12/12.
 BRIEFS = [
-    dict(num=14, region="Middle East", place="Tel Aviv",
-         text="Eisenkot rejects power-share", source="Reuters"),
+    dict(num=14, region="Oceania", place="Christchurch",
+         text="NZ lead India by 243 at stumps", source="AFP · Reuters"),
     dict(num=15, region="SE Asia", place="Manila",
          text="~30 OFWs into Russian army", source="Malaya"),
     dict(num=16, region="Oceania", place="Sydney",
@@ -304,7 +302,7 @@ BRIEFS = [
     dict(num=22, region="Europe", place="Warsaw",
          text="Freeze warning: -17C south", source="byteseu"),
     dict(num=23, region="N. America", place="Los Angeles",
-         text="LA: 90+ aftershocks", source="CNN"),
+         text="LA: 100+ aftershocks after Sat M5.0", source="CNN"),
     dict(num=24, region="N. America", place="Miami",
          text="Heat at Cavaliers 20:30 UTC", source="NBA"),
     dict(num=25, region="N. America", place="NBA",
@@ -329,8 +327,8 @@ BRIEFS = [
          text="Benefits offline 48+ hrs", source="DWP"),
     dict(num=35, region="Europe", place="London",
          text="Netflix 'to pay GBP 180 fee'", source="S. Times"),
-    dict(num=36, region="Middle East", place="Riyadh",
-         text="3 Houthi missiles downed", source="Reuters"),
+    dict(num=36, region="Europe", place="London",
+         text="Arsenal hold Man City 2–2", source="Premier League"),
     dict(num=37, region="Europe", place="Madrid",
          text="Turnout ~79% (final)", source="El Pais"),
     dict(num=38, region="S. America", place="Quito",
@@ -363,40 +361,41 @@ BRIEFS = [
 ]
 
 STAT_STRIP = [
-    ("PP+VOX 187", "seats, Spain — final"),
+    ("38.7M", "Spaniards vote today"),
     ("70+", "killed in Myanmar strikes (3 days)"),
     ("64", "Coalition seats, Victoria (of 88)"),
-    ("79%", "turnout, Spain — best since 1982"),
+    ("100+", "aftershocks, Los Angeles"),
     ("1,017", "drones Russia says it downed"),
     ("7,434,677", "YES votes, Taiwan referendum"),
 ]
 
 TIMELINE = [
     ("00:38", "West Bank killing"),
-    ("02:00", "Clausura semis"),
     ("02:08", "Saudi downs missiles"),
     ("08:00", "Spain polls open"),
     ("11:00", "Swiss polls close"),
     ("14:00", "Davis Cup final"),
+    ("16:00", "Qatar Grand Prix"),
     ("19:00", "Spain polls close"),
 ]
 
 DATE_CHECK = (
     "Every story happened or was first reported on Sunday 29 November 2026. "
     "Left out as other days' news: Kunar blast (Sat); Taiwan vote (Sat); "
-    "Victoria election; Black Friday $13.1bn; Myanmar wedding + "
-    "Mrauk-U strikes; MSF Gaza (Fri); Tirana/France protests; LA quake "
+    "Victoria election; Black Friday $13.1bn; MSF Gaza (Fri); "
+    "Tirana/France protests; LA quake "
     "M5.0; Macy's parade; Qatar GP qual.; Davis Cup semis; "
     "Honduras crash (Sat); Magway strike (Thu); Bangkok blast (Thu); "
     "Japan quake (8 Nov); US Marines Okinawa; Starlink Iran (Sat); "
     "SAP hack (Thu); Anthropic S-1; ICC Duterte (Mon); Kosovo protests "
     "(Sat); Kamchatka (Sat); OpenAI v Apple (Fri); Tbilisi rally (Sat); "
     "India hockey (Sat); South Sudan vote (Sat); S&P S. Africa (Fri); "
-    "Nigeria boat (20 Nov); Mlambo-Ngcuka (20 Nov); Krasnodar (Thu); "
+    "Nigeria boat; Mlambo-Ngcuka; Krasnodar (Thu); "
     "Lima crash (Thu); Falklands (Sat); Mike Love (Sat); MSF funerals "
     "(Sat); El Hierro (Fri); Kuwait (Thu); UK migration (Thu); Paris "
     "vigilantes (Sat); Beijing drills (Fri); Sanaa (Sat); Costa Rica "
-    "(Thu). Markets closed Sunday."
+    "(Thu). Still to come: Spain's result, the Davis Cup, the Qatar "
+    "Grand Prix. Markets closed Sunday."
 )
 
 SOURCES = ("Sources: Reuters · AP · AFP · BBC · El Pais · Yonhap · NASA · "
@@ -862,6 +861,63 @@ def pic_football(d, x, y, w, h):
                (bx + br - 3, by + 4)], fill=(20, 20, 20))
 
 
+def pic_eisenkot(d, x, y, w, h):
+    # negotiation table: warm wall, two seated figures, a document
+    d.rectangle([x, y, x + w, y + h], fill=(224, 205, 172))
+    # window behind the table
+    d.rectangle([x + w * 0.35, y + 4, x + w * 0.65, y + h * 0.45],
+                fill=(180, 200, 210))
+    d.line([(x + w * 0.5, y + 4), (x + w * 0.5, y + h * 0.45)],
+           fill=(140, 160, 170), width=2)
+    # table
+    d.rectangle([x, y + h * 0.62, x + w, y + h], fill=(120, 80, 40))
+    # document on the table
+    d.rectangle([x + w * 0.44, y + h * 0.66, x + w * 0.56, y + h * 0.78],
+                fill=(255, 255, 255))
+    # left figure (grey hair, dark suit)
+    d.ellipse([x + w * 0.18, y + h * 0.18, x + w * 0.30, y + h * 0.42],
+              fill=(220, 190, 160), outline=(90, 70, 50))
+    d.polygon([(x + w * 0.12, y + h * 0.62), (x + w * 0.36, y + h * 0.62),
+               (x + w * 0.32, y + h * 0.42), (x + w * 0.16, y + h * 0.42)],
+              fill=(40, 40, 60))
+    # right figure (white hair, dark suit)
+    d.ellipse([x + w * 0.70, y + h * 0.18, x + w * 0.82, y + h * 0.42],
+              fill=(225, 200, 170), outline=(90, 70, 50))
+    d.polygon([(x + w * 0.64, y + h * 0.62), (x + w * 0.88, y + h * 0.62),
+               (x + w * 0.84, y + h * 0.42), (x + w * 0.68, y + h * 0.42)],
+              fill=(30, 30, 40))
+
+
+def pic_saudi(d, x, y, w, h):
+    # missile interception at night: skyline, two trails, a burst
+    d.rectangle([x, y, x + w, y + h], fill=(28, 38, 68))
+    for sx, sy in [(0.12, 0.15), (0.25, 0.08), (0.85, 0.12), (0.92, 0.22),
+                   (0.05, 0.3)]:
+        d.ellipse([x + w * sx - 1, y + h * sy - 1, x + w * sx + 1,
+                   y + h * sy + 1], fill=(255, 255, 255))
+    # city skyline
+    d.rectangle([x, y + h * 0.75, x + w * 0.2, y + h], fill=(15, 20, 35))
+    d.rectangle([x + w * 0.25, y + h * 0.65, x + w * 0.4, y + h],
+                fill=(18, 24, 40))
+    d.rectangle([x + w * 0.45, y + h * 0.72, x + w * 0.6, y + h],
+                fill=(15, 20, 35))
+    d.rectangle([x + w * 0.65, y + h * 0.68, x + w * 0.8, y + h],
+                fill=(18, 24, 40))
+    d.rectangle([x + w * 0.85, y + h * 0.78, x + w, y + h],
+                fill=(15, 20, 35))
+    # interceptor trail (ascending) + missile trail (descending)
+    d.line([(x + w * 0.3, y + h * 0.7), (x + w * 0.5, y + h * 0.35)],
+           fill=(255, 200, 60), width=3)
+    d.line([(x + w * 0.75, y + h * 0.05), (x + w * 0.55, y + h * 0.32)],
+           fill=(255, 255, 255), width=3)
+    # burst at the intercept point
+    cx, cy = x + w * 0.52, y + h * 0.33
+    d.polygon([(cx, cy - 8), (cx + 3, cy - 3), (cx + 8, cy), (cx + 3, cy + 3),
+               (cx, cy + 8), (cx - 3, cy + 3), (cx - 8, cy),
+               (cx - 3, cy - 3)], fill=(255, 170, 40))
+    d.ellipse([cx - 4, cy - 4, cx + 4, cy + 4], fill=(255, 230, 120))
+
+
 def pic_beijing(d, x, y, w, h):
     # Beijing: Forbidden City red wall + yellow roof, modern towers, red flag
     _sky(d, x, y, w, h, (168, 205, 232), (232, 240, 246))
@@ -960,7 +1016,8 @@ PICS = {"spain": pic_spain, "taiwan": pic_taiwan, "kyiv": pic_kyiv,
         "swiss": pic_swiss, "daviscup": pic_daviscup, "qatar": pic_qatar,
         "cricket": pic_cricket, "cygnus": pic_cygnus,
         "football": pic_football, "myanmar": pic_myanmar,
-        "spending": pic_spending, "beijing": pic_beijing}
+        "spending": pic_spending, "beijing": pic_beijing,
+        "eisenkot": pic_eisenkot, "saudi": pic_saudi}
 
 # ---------------------------------------------------------------- map
 # Schematic continents on a 100x50 grid (x 0-100, y 0-50), scaled to box.
@@ -991,14 +1048,17 @@ CONTINENTS = [
 # European pins spread so the 16px circles do not overlap.
 # v5: pin 3 = Taipei (new lead card), pin 12 = Kyiv (moved from 13),
 # pin 13 = Beijing (China demoted to medium card 13).
-PIN_POS = {1: (44, 13), 2: (66, 16), 3: (83, 10), 4: (89, 42), 5: (27, 32),
-           6: (49, 8), 7: (53, 13), 8: (60, 22), 9: (95, 47),
-           10: (20, 16), 11: (42, 5), 12: (58, 7), 13: (76, 8)}
+# v6: pin 9 = Tel Aviv (Eisenkot, was Christchurch), pin 11 = Riyadh
+# (Saudi missiles, was London); pin 2 Hormuz moved to (68,14) and pin 8
+# Lusail to (63,19) so the four Middle East pins do not overlap.
+PIN_POS = {1: (44, 13), 2: (68, 14), 3: (83, 10), 4: (89, 42), 5: (27, 32),
+           6: (49, 8), 7: (53, 13), 8: (63, 19), 9: (48, 18),
+           10: (20, 16), 11: (58, 24), 12: (58, 7), 13: (76, 8)}
 
 PIN_KEY = [
     (1, "Madrid"), (2, "Hormuz"), (3, "Taipei"), (4, "Melbourne"),
     (5, "Quito"), (6, "Bern"), (7, "Bologna"), (8, "Lusail"),
-    (9, "Christchurch"), (10, "Cape Canaveral"), (11, "London"),
+    (9, "Tel Aviv"), (10, "Cape Canaveral"), (11, "Riyadh"),
     (12, "Kyiv"), (13, "Beijing"),
 ]
 
@@ -1040,7 +1100,7 @@ def render():
     title = "Sunday 29 November 2026"
     tf = F.serif(50)
     d.text(((W - tw(tf, title)) / 2, 32), title, font=tf, fill=NAVY)
-    sub = ("PP wins Spain vote; Vox kingmaker · Iran says two tankers hit "
+    sub = ("Spain votes in a snap election · Iran says two tankers hit "
            "mines off Hormuz · Final count: KMT keeps Taipei")
     sf = F.serif_i(15)
     sub_y = 90
@@ -1105,7 +1165,7 @@ def render():
     bw = (CW - 2 * gap) / 3.0
     for i, st in enumerate(PICTURED[:3]):
         x0 = MX + i * (bw + gap)
-        _card(d, x0, big_y0, bw, big_h, st, big=True)
+        _card(d, x0, big_y0, bw, big_h, st, big=True, num=i + 1)
 
     # ---- medium cards -------------------------------------------------------
     # 146 tall each: pictorial 48 + band 18 + text 75
@@ -1116,7 +1176,8 @@ def render():
         for col in range(5):
             st = PICTURED[3 + row * 5 + col]
             x0 = MX + col * (med_w + gap)
-            _card(d, x0, y0, med_w, med_h, st, big=False)
+            _card(d, x0, y0, med_w, med_h, st, big=False,
+                  num=4 + row * 5 + col)
 
     # ---- bottom section: map + briefs --------------------------------------
     # 674-886 (212 tall): header 674, rule 690, content 696-886 (190)
@@ -1140,8 +1201,8 @@ def render():
     kf = F.sans(8)
     key_lines = [
         "1 Madrid  2 Hormuz  3 Taipei  4 Melbourne  5 Quito",
-        "6 Bern  7 Bologna  8 Lusail  9 Christchurch",
-        "10 Cape Canaveral  11 London  12 Kyiv  13 Beijing",
+        "6 Bern  7 Bologna  8 Lusail  9 Tel Aviv",
+        "10 Cape Canaveral  11 Riyadh  12 Kyiv  13 Beijing",
     ]
     ky = map_y0 + map_h + 4
     for line in key_lines:
@@ -1233,7 +1294,7 @@ def render():
     return img
 
 
-def _card(d, x0, y0, w, h, st, big):
+def _card(d, x0, y0, w, h, st, big, num=1):
     """One pictured story card: pictorial + black band + text.
     Big: pictorial 62 + band 18 + text 79 (kicker 12 + headline 20 +
     summary 26 + why 12 + source 9). Medium: pictorial 48 + band 18 +
@@ -1241,6 +1302,13 @@ def _card(d, x0, y0, w, h, st, big):
     # pictorial height: big 62, medium 48
     ph = 62 if big else 48
     PICS[st["pic"]](d, x0, y0, w, ph)
+    # red number linking the card to its map pin (v6: all tops have this)
+    _cx, _cy, _r = x0 + 11, y0 + 11, 9
+    d.ellipse([_cx - _r, _cy - _r, _cx + _r, _cy + _r], fill=RED)
+    _nf = F.sans_b(9)
+    _t = str(num)
+    d.text((_cx - tw(_nf, _t) / 2, _cy - 5), _t, font=_nf,
+           fill=(255, 255, 255))
     band_h = band(d, x0, y0 + ph, w, st["band"], F.sans_b(11 if big else 10))
     # text block below pictorial+band
     tx = x0 + 2

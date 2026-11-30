@@ -219,19 +219,25 @@ def main():
     pin1 = dict(M.PIN_KEY).get(1)
     pin2 = dict(M.PIN_KEY).get(2)
     pin3 = dict(M.PIN_KEY).get(3)
+    pin9 = dict(M.PIN_KEY).get(9)
+    pin11 = dict(M.PIN_KEY).get(11)
     pin12 = dict(M.PIN_KEY).get(12)
     pin13 = dict(M.PIN_KEY).get(13)
     check("map key pin 1 = Madrid, no Asadabad", pin1 == "Madrid"
           and "1 Madrid" in src and "Asadabad" not in src,
           "PIN_KEY[1]=%s, '1 Madrid' in src=%s, 'Asadabad' in src=%s"
           % (pin1, "1 Madrid" in src, "Asadabad" in src))
-    check("map key pin 3 = Taipei, pin 12 = Kyiv, pin 13 = Beijing",
+    check("map key pin 3 = Taipei, pin 9 = Tel Aviv, pin 11 = Riyadh, "
+          "pin 12 = Kyiv, pin 13 = Beijing",
           pin2 == "Hormuz" and pin3 == "Taipei" and pin12 == "Kyiv"
-          and pin13 == "Beijing" and "2 Hormuz" in src
+          and pin13 == "Beijing" and pin9 == "Tel Aviv"
+          and pin11 == "Riyadh" and "2 Hormuz" in src
           and "3 Taipei" in src and "12 Kyiv" in src
-          and "13 Beijing" in src,
-          "PIN_KEY[2]=%s PIN_KEY[3]=%s PIN_KEY[12]=%s PIN_KEY[13]=%s"
-          % (pin2, pin3, pin12, pin13))
+          and "13 Beijing" in src and "9 Tel Aviv" in src
+          and "11 Riyadh" in src,
+          "PIN_KEY[2]=%s PIN_KEY[3]=%s PIN_KEY[9]=%s PIN_KEY[11]=%s "
+          "PIN_KEY[12]=%s PIN_KEY[13]=%s"
+          % (pin2, pin3, pin9, pin11, pin12, pin13))
 
     # 9. DATE CHECK present (red border at y=888, label text below)
     border_px = 0

@@ -13,17 +13,17 @@ competition.
 **50 stories · 12 regions · 13 drawn scenes · all from Sunday 29 November 2026.**
 
 - 3 big lead cards + 10 medium cards, each with a detailed flat pictorial,
-  a black stat band, headline, summary, status badge (TODAY / REPORTED /
-  SAID / CLAIM / CONFIRMED) and source line.
+  a black stat band, headline, summary, status badge (VOTING / REPORTED /
+  CLAIM / CONFIRMED) and source line.
 - A 6-number stat strip, a colour-coded 12-region bar, a UTC timeline,
   a world map with 13 numbered pins + key + HOW SURE legend, and a
   37-story briefs list.
 - A red-bordered DATE CHECK: every story happened or was first reported
   on Sunday 29 November 2026; other days' news is listed as left out.
 
-Biggest stories: PP wins Spain vote (PP 135, PP+Vox 187); Iran says two
-tankers hit mines off Hormuz; final count: KMT keeps Taipei (KMT 11,
-DPP 10); Italy win Davis Cup 2–1; Antonelli wins Qatar GP.
+Biggest stories: Spain votes in a snap election (polls: PP+Vox 187–195);
+Iran says two tankers hit mines off Hormuz; final count: KMT keeps Taipei
+(KMT 11, DPP 10); Davis Cup final today; Russell on pole in Qatar.
 
 ## How it is made
 
