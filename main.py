@@ -1483,6 +1483,8 @@ def _fallback():
     src = _committed_path()
     dst = _out_path()
     try:
+        if os.path.abspath(src) == os.path.abspath(dst):
+            return os.path.exists(src)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copyfile(src, dst)
         return True
